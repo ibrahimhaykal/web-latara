@@ -24,13 +24,3 @@ If `npm run build` fails on Windows with a `useContext` error, reopen the termin
 
 - Connect this repo as is. Vercel detects Next.js by itself.
 - Umami analytics is in `app/layout.tsx`. If the domain changes, update `data-domains` too.
-
-## Bug report form
-
-The form on the Download page sends email through Gmail SMTP. Set these variables in Vercel
-(Settings → Environment Variables), or in `.env.local` to try it on your PC. Never store the values in
-the repo.
-
-- `SMTP_USER`: the sending Gmail address
-- `SMTP_PASSWORD`: a Gmail App Password, not the account password
-- `BUG_REPORT_TO`: the address that receives reports
