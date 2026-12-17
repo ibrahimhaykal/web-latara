@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageTitle, primaryButton } from "@/components/site-frame";
+import { BugReportForm } from "@/components/bug-report-form";
+import { PageTitle, primaryButton, secondaryButton } from "@/components/site-frame";
 import { formatReleaseDate, latestRelease, versionLabel } from "@/lib/releases";
 
 export const metadata: Metadata = {
@@ -32,6 +33,14 @@ export default function DownloadPage() {
           <p className="mt-1 text-muted">
             {formatReleaseDate(date)} · Installer Windows · {installerSize}
           </p>
+          {latestRelease.isBeta && (
+            <p className="mt-4 max-w-[50ch] text-muted">
+              Versi ini masih eksperimental, jadi mungkin ada bug.{" "}
+              <a href="#lapor-bug" className="text-gold hover:underline">
+                Nemu bug? Kabari kami
+              </a>
+            </p>
+          )}
           {installerUrl ? (
             <>
               <a href={installerUrl} className={`${primaryButton} mt-6`}>
@@ -82,6 +91,14 @@ export default function DownloadPage() {
           App Control memblokir installernya, jangan dimatikan demi Latara, ya. Tunggu versi yang
           sudah ditandatangani.
         </p>
+      </section>
+
+      <section id="lapor-bug" className="scroll-mt-16 pt-16">
+        <h2 className="font-display text-4xl">Nemu bug?</h2>
+        <p className="mt-4 max-w-[65ch] leading-relaxed text-muted">
+          Ceritain di sini, ya. Laporanmu langsung masuk ke email kami.
+        </p>
+        <BugReportForm buttonClassName={secondaryButton} />
       </section>
     </div>
   );

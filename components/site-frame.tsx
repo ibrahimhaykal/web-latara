@@ -64,6 +64,9 @@ export function SiteFooter() {
             {link.label}
           </Link>
         ))}
+        <Link href="/download#lapor-bug" className="py-3 hover:text-ink">
+          Lapor bug
+        </Link>
       </div>
     </footer>
   );

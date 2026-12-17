@@ -23,3 +23,12 @@ dibuka lewat `c:\...`.
 - Hubungkan repo ini apa adanya. Vercel mengenali Next.js sendiri.
 - Analytics Umami (opsional): isi `NEXT_PUBLIC_UMAMI_SCRIPT_URL` dan
   `NEXT_PUBLIC_UMAMI_WEBSITE_ID`.
+
+## Form lapor bug
+
+Form di halaman Download mengirim email lewat SMTP Gmail. Isi variabel ini di Vercel (Settings →
+Environment Variables), atau di `.env.local` untuk mencoba di laptop. Jangan simpan nilainya di repo.
+
+- `SMTP_USER`: alamat Gmail pengirim
+- `SMTP_PASSWORD`: App Password Gmail, bukan password akun
+- `BUG_REPORT_TO`: alamat penerima laporan
