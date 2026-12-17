@@ -46,6 +46,12 @@ export default function DownloadPage() {
               <a href={installerUrl} className={`${primaryButton} mt-6`}>
                 Download gratis
               </a>
+              <p className="mt-4 text-sm text-muted">
+                Smart App Control di laptopmu menyala?{" "}
+                <a href="#peringatan-windows" className="text-gold hover:underline">
+                  Baca ini dulu
+                </a>
+              </p>
               <h3 className="mt-8 text-sm font-semibold">SHA-256</h3>
               <p className="mt-1 font-mono text-sm break-all text-muted">{sha256}</p>
             </>
@@ -83,14 +89,35 @@ export default function DownloadPage() {
         </dl>
       </section>
 
-      <section className="pt-16">
+      <section id="peringatan-windows" className="scroll-mt-16 pt-16">
         <h2 className="font-display text-4xl">Muncul peringatan dari Windows?</h2>
-        <p className="mt-4 max-w-[65ch] leading-relaxed text-muted">
-          Itu karena Latara belum punya tanda tangan digital, jadi Windows belum mengenali
-          pembuatnya. Pastikan kamu download dari halaman ini dan kode SHA-256-nya sama. Kalau Smart
-          App Control memblokir installernya, jangan dimatikan demi Latara, ya. Tunggu versi yang
-          sudah ditandatangani.
-        </p>
+        <div className="mt-4 max-w-[65ch] space-y-4 leading-relaxed text-muted">
+          <p>
+            Itu karena Latara belum punya tanda tangan digital, jadi Windows belum mengenali
+            pembuatnya. Kami nggak menaruh virus di Latara, tapi kamu nggak harus langsung percaya.
+            Cek sendiri installernya di{" "}
+            <a
+              href="https://www.virustotal.com/gui/home/upload"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gold hover:underline"
+            >
+              VirusTotal
+            </a>
+            , lalu cocokkan kode SHA-256-nya dengan yang ada di halaman ini.
+          </p>
+          <h3 className="pt-2 text-lg font-semibold text-ink">Kalau diblokir Smart App Control</h3>
+          <p>
+            Latara baru bisa dipasang kalau Smart App Control dimatikan. Pilihannya ada di kamu.
+            Pengaturannya ada di Windows Security, bagian App &amp; browser control.
+          </p>
+          <p>
+            Sebelum mematikannya, ingat dua hal: perlindungan ini berhenti untuk semua aplikasi,
+            bukan cuma Latara. Di beberapa versi Windows, kamu juga perlu reset laptop untuk
+            menyalakannya lagi. Kalau ragu, biarkan tetap menyala dan tunggu versi Latara yang sudah
+            ditandatangani.
+          </p>
+        </div>
       </section>
 
       <section id="lapor-bug" className="scroll-mt-16 pt-16">
