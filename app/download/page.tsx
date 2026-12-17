@@ -97,7 +97,7 @@ export default function DownloadPage() {
             pembuatnya. Kami nggak menaruh virus di Latara, tapi kamu nggak harus langsung percaya.
             Cek sendiri installernya di{" "}
             <a
-              href="https://www.virustotal.com/gui/home/upload"
+              href={`https://www.virustotal.com/gui/file/${sha256}`}
               target="_blank"
               rel="noopener noreferrer"
               className="text-gold hover:underline"

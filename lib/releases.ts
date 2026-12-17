@@ -27,8 +27,9 @@ export const releases: [Release, ...Release[]] = [
   {
     version: "0.1.2",
     isBeta: true,
-    date: null,
-    installerUrl: null,
+    date: "2026-12-17",
+    installerUrl:
+      "https://github.com/ibrahimhaykal/web-latara/releases/download/v0.1.2/Latara-0.1.2.msi",
     installerSize: "4 MB",
     sha256: "0f68d2203b54e2dda98c602215cef59f2576c1423a1b72b47e1c0c902ed516e6",
     changes: {
