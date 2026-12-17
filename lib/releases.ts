@@ -16,8 +16,9 @@ export const releases: [Release, ...Release[]] = [
     version: "0.1.0",
     isBeta: true,
     date: "2026-12-17",
-    installerUrl:
-      "https://github.com/ibrahimhaykal/web-latara/releases/download/v.0.1.0/Latara-Setup-0.1.0.exe",
+    // Ditutup sampai pemeriksaan deteksi antivirus selesai. Tautan 0.1.0:
+    // https://github.com/ibrahimhaykal/web-latara/releases/download/v.0.1.0/Latara-Setup-0.1.0.exe
+    installerUrl: null,
     installerSize: "3 MB",
     sha256: "1a3d5e2d6a0c77898f2149b6494d66528cb82ee0f9a2eb9522f9d57f1b410893",
     highlights: [

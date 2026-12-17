@@ -57,7 +57,8 @@ export default function DownloadPage() {
             </>
           ) : (
             <p className="mt-6 rounded-lg border border-line bg-card p-4">
-              Sebentar lagi, ya. Versi pertamanya masih kami siapkan.
+              Download kami tutup sementara. Beberapa antivirus menandai installer ini, dan kami
+              sedang memeriksanya.
             </p>
           )}
         </div>
