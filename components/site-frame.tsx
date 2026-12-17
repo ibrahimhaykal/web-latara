@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
-import { latestRelease } from "@/lib/releases";
+import { latestRelease, versionLabel } from "@/lib/releases";
 import { siteLinks } from "@/lib/site-links";
 
 export const primaryButton =
@@ -57,7 +57,7 @@ export function SiteFooter() {
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-5 py-10 text-sm text-muted">
         <p className="w-full sm:mr-auto sm:w-auto">
-          Latara {latestRelease.version} untuk Windows 11
+          Latara {versionLabel(latestRelease)} untuk Windows 11
         </p>
         {siteLinks.map((link) => (
           <Link key={link.href} href={link.href} className="py-3 hover:text-ink">

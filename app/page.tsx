@@ -3,7 +3,7 @@ import Link from "next/link";
 import { primaryButton, secondaryButton } from "@/components/site-frame";
 import { SectionTitle } from "@/components/section-title";
 import { WallpaperDemo } from "@/components/wallpaper-demo";
-import { latestRelease } from "@/lib/releases";
+import { latestRelease, versionLabel } from "@/lib/releases";
 
 const features = [
   {
@@ -62,7 +62,7 @@ export default function HomePage() {
           </Link>
         </div>
         <p className="mt-5 text-sm text-muted">
-          Untuk Windows 11 64-bit · Versi {latestRelease.version}
+          Untuk Windows 11 64-bit · Versi {versionLabel(latestRelease)}
         </p>
       </section>
 

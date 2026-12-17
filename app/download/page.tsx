@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageTitle, primaryButton } from "@/components/site-frame";
-import { formatReleaseDate, latestRelease } from "@/lib/releases";
+import { formatReleaseDate, latestRelease, versionLabel } from "@/lib/releases";
 
 export const metadata: Metadata = {
   title: "Download",
@@ -19,7 +19,7 @@ const requirements = [
 ];
 
 export default function DownloadPage() {
-  const { version, date, installerUrl, installerSize, sha256, highlights } = latestRelease;
+  const { date, installerUrl, installerSize, sha256, highlights } = latestRelease;
   return (
     <div className="mx-auto max-w-6xl px-5 pb-24">
       <PageTitle title="Download Latara">
@@ -28,7 +28,7 @@ export default function DownloadPage() {
 
       <section className="grid gap-10 rounded-2xl border border-line bg-panel p-6 sm:p-10 lg:grid-cols-2">
         <div>
-          <h2 className="text-2xl font-semibold">Latara {version}</h2>
+          <h2 className="text-2xl font-semibold">Latara {versionLabel(latestRelease)}</h2>
           <p className="mt-1 text-muted">
             {formatReleaseDate(date)} · Installer Windows · {installerSize}
           </p>
