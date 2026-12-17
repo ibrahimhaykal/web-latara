@@ -25,6 +25,24 @@ export const mainFeatures = [
 
 export const releases: [Release, ...Release[]] = [
   {
+    version: "0.2.1",
+    isBeta: true,
+    date: "2026-12-17",
+    installerUrl:
+      "https://github.com/ibrahimhaykal/web-latara/releases/download/v0.2.1/Latara-0.2.1.msi",
+    installerSize: "5 MB",
+    sha256: "f57621d103a6cb79e6096e35694879ff5d0ed7a87d62d892613393783d2ad7e3",
+    changes: {
+      Improved: [
+        "The installer shows an Update page when you already have an older version, and keeps your folder, wallpapers, and settings",
+      ],
+      Fixed: [
+        "No more black screen when you change wallpapers. The old one stays until the new one is ready",
+      ],
+      Notes: ["Can't be installed yet while Smart App Control is on"],
+    },
+  },
+  {
     version: "0.2.0",
     isBeta: true,
     date: "2026-12-17",
