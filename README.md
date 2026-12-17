@@ -21,8 +21,7 @@ dibuka lewat `c:\...`.
 ## Vercel
 
 - Hubungkan repo ini apa adanya. Vercel mengenali Next.js sendiri.
-- Analytics Umami (opsional): isi `NEXT_PUBLIC_UMAMI_SCRIPT_URL` dan
-  `NEXT_PUBLIC_UMAMI_WEBSITE_ID`.
+- Analytics Umami ada di `app/layout.tsx`. Kalau domainnya berubah, ganti juga `data-domains`.
 
 ## Form lapor bug
 

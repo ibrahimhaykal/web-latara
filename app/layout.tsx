@@ -18,10 +18,6 @@ export const metadata: Metadata = {
     "Bikin desktop Windows 11 kamu lebih hidup, tanpa bikin berat. Pasang video, GIF, atau foto favoritmu. Gratis.",
 };
 
-// Analytics hanya aktif kalau kedua variabel ini diisi di Vercel.
-const umamiScriptUrl = process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL;
-const umamiWebsiteId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
@@ -33,9 +29,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
-        {umamiScriptUrl && umamiWebsiteId && (
-          <Script src={umamiScriptUrl} data-website-id={umamiWebsiteId} />
-        )}
+        {/* Umami hanya mencatat kunjungan di domain ini, bukan saat dicoba di laptop. */}
+        <Script
+          src="https://cloud.umami.is/script.js"
+          data-website-id="16582a59-5037-4ca5-b28c-ce8f0f7ad652"
+          data-domains="latara-landing-web.vercel.app"
+        />
       </body>
     </html>
   );
