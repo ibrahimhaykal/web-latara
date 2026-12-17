@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ground: #08080a;
+  --color-panel: #0e0e11;
+  --color-card: #141418;
+  --color-line: #26262c;
+  --color-ink: #ececee;
+  --color-muted: #9c9ca6;
+  --color-gold: #d8c08a;
+  --color-gold-light: #e6d2a3;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-instrument), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  color-scheme: dark;
+}
+body {
+  background: #08080a;
+  color: #ececee;
+  overflow-x: clip;
+}
+
+/* Setiap kata judul punya bingkai sendiri; padding menjaga ekor huruf tidak terpotong. */
+.word {
+  display: inline-block;
+  overflow: clip;
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
+  vertical-align: top;
+}
+.word > span {
+  display: inline-block;
+}
+:focus-visible {
+  outline: 2px solid #d8c08a;
+  outline-offset: 3px;
+}
+
+/* Garis emas di bawah menu yang aktif. */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 6px;
+  height: 2px;
+  border-radius: 1px;
+  background: #d8c08a;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms ease;
+}
+.nav-link:hover::after,
+.nav-link[aria-current]::after {
+  transform: scaleX(1);
+}
+
+/* Menu HP turun dari header; garis tengah ikonnya hilang dan dua lainnya menyilang. */
+.mobile-menu {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-12px);
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease,
+    visibility 200ms;
+}
+.mobile-menu[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+.menu-button path {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 220ms ease,
+    opacity 150ms ease;
+}
+.menu-button[aria-expanded="true"] path:nth-child(1) {
+  transform: translate(-2px, 6px) rotate(45deg);
+}
+.menu-button[aria-expanded="true"] path:nth-child(2) {
+  opacity: 0;
+}
+.menu-button[aria-expanded="true"] path:nth-child(3) {
+  transform: translate(-1px, -6px) rotate(-45deg);
+}
+
+/* Laci pertanyaan. Browser lama tetap bisa membukanya, hanya tanpa animasi. */
+.faq {
+  interpolate-size: allow-keywords;
+}
+.faq summary {
+  list-style: none;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq-arrow {
+  transition: transform 250ms ease;
+}
+.faq[open] .faq-arrow {
+  transform: rotate(180deg);
+}
+.faq::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 280ms ease,
+    content-visibility 280ms allow-discrete;
+}
+.faq[open]::details-content {
+  height: auto;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+@keyframes tilt-up {
+  from {
+    opacity: 0.3;
+    transform: perspective(1100px) rotateX(38deg) scale(0.82);
+  }
+}
+@keyframes hero-leave {
+  to {
+    opacity: 0;
+    transform: translateY(90px) scale(0.94);
+  }
+}
+@keyframes grow-media {
+  from {
+    transform: scale(0.9);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+@keyframes slide-bar {
+  50% {
+    transform: translateX(var(--shift));
+  }
+}
+
+/* Semua gerakan mati kalau pengguna meminta gerakan dikurangi di Windows. */
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter {
+    animation: rise 450ms ease-out;
+  }
+  .hero > * {
+    animation: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  .hero > :nth-child(2) {
+    animation-delay: 90ms;
+  }
+  .hero > :nth-child(3) {
+    animation-delay: 180ms;
+  }
+  .hero > :nth-child(4) {
+    animation-delay: 270ms;
+  }
+
+  /* Batang logo bergeser sedikit, seperti ombak. */
+  .logo-link:hover .logo-bar {
+    animation: slide-bar 900ms ease-in-out;
+  }
+
+  /* Diatur oleh components/scroll-reveal.tsx. */
+  .reveal[data-reveal] {
+    transition:
+      opacity 800ms ease var(--reveal-delay, 0ms),
+      transform 1000ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+      border-color 300ms ease;
+  }
+  .reveal[data-reveal="hidden"] {
+    opacity: 0;
+    transform: translateY(90px) scale(0.92);
+    transition: none;
+  }
+  .reveal-words[data-reveal="hidden"] {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-words[data-reveal] .word > span {
+    transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--word) * 90ms);
+  }
+  .reveal-words[data-reveal="hidden"] .word > span {
+    transform: translateY(115%);
+    transition: none;
+  }
+
+  /* Dua efek ini menempel ke guliran. Browser lama menampilkannya diam. */
+  @supports (animation-timeline: view()) {
+    /* Screenshot berdiri dari posisi rebah. */
+    .tilt-up {
+      animation: tilt-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+    /* Teks pembuka mundur, lalu wallpaper maju memenuhi layar. */
+    .hero {
+      animation: hero-leave linear both;
+      animation-timeline: scroll(root);
+      animation-range: 60px 560px;
+    }
+    @media (min-width: 1024px) {
+      .grow-on-scroll {
+        transform-origin: bottom;
+        animation: grow-media linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0px 480px;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+  }
+}
