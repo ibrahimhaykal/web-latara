@@ -13,9 +13,9 @@ const instrument = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Latara: wallpaper bergerak untuk Windows", template: "%s | Latara" },
+  title: { default: "Latara: wallpaper hidup untuk Windows", template: "%s | Latara" },
   description:
-    "Bikin desktop Windows 11 kamu bergerak. Pasang video, GIF, atau foto, dan biarkan ikut irama musik. Gratis dan ringan.",
+    "Bikin desktop Windows 11 kamu lebih hidup, tanpa bikin berat. Pasang video, GIF, atau foto favoritmu. Gratis.",
 };
 
 // Analytics hanya aktif kalau kedua variabel ini diisi di Vercel.

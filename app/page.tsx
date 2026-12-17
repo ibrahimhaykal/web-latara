@@ -7,8 +7,8 @@ import { latestRelease, versionLabel } from "@/lib/releases";
 
 const features = [
   {
-    title: "Apa aja bisa jadi wallpaper",
-    description: "Video, GIF, atau foto. Tinggal seret filenya ke Latara, klik Pasang, selesai.",
+    title: "Jadikan video favoritmu wallpaper",
+    description: "GIF dan foto juga bisa. Tinggal seret filenya ke Latara, klik Pasang, selesai.",
   },
   {
     title: "Ikut irama lagumu",
@@ -16,8 +16,7 @@ const features = [
   },
   {
     title: "Tambah hujan atau salju",
-    description:
-      "Foto biasa pun jadi terasa hidup. Gambarnya juga bisa ikut bergeser saat mouse bergerak.",
+    description: "Foto biasa pun jadi terasa hidup. Gambarnya juga bisa ikut arah mouse kamu.",
   },
   {
     title: "Beda monitor, beda wallpaper",
@@ -46,19 +45,19 @@ export default function HomePage() {
   return (
     <div className="mx-auto max-w-6xl px-5">
       <section className="hero pt-16 pb-10 sm:pt-24">
-        <h1 className="font-display text-[clamp(3rem,9vw,5.5rem)] leading-[0.98]">
-          Make your desktop <em className="text-gold">alive.</em>
+        <h1 className="font-display text-[clamp(3rem,9vw,5.5rem)] leading-[0.98] text-balance">
+          Desktop lebih <em className="text-gold">hidup</em>, tanpa bikin berat.
         </h1>
         <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-muted">
-          Bosan sama wallpaper yang diam aja? Pasang video, GIF, atau foto favoritmu, lalu lihat
-          desktopmu ikut bergerak. Bisa ikut irama musik juga, dan laptopmu tetap ringan.
+          Pasang video, GIF, atau foto favoritmu jadi wallpaper hidup. Tambah hujan, salju, atau
+          biarkan ikut irama lagu yang kamu putar.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/download" className={primaryButton}>
-            Download gratis
+            Download Latara
           </Link>
           <Link href="#fitur" className={secondaryButton}>
-            Lihat fiturnya
+            Jelajahi fitur
           </Link>
         </div>
         <p className="mt-5 text-sm text-muted">
@@ -69,7 +68,7 @@ export default function HomePage() {
       <WallpaperDemo />
 
       <section id="fitur" className="pt-24 sm:pt-32">
-        <SectionTitle>Desktop kamu, gaya kamu</SectionTitle>
+        <SectionTitle>Desktop kamu, cara kamu</SectionTitle>
         <dl className="mt-10 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
           {features.map(({ title, description }) => (
             <div
@@ -100,7 +99,7 @@ export default function HomePage() {
       </section>
 
       <section className="pt-24 sm:pt-32">
-        <SectionTitle>Wallpaper bergerak, laptop tetap ringan</SectionTitle>
+        <SectionTitle>Wallpaper hidup, tanpa bikin komputer terasa berat</SectionTitle>
         <dl className="mt-10 grid gap-8 sm:grid-cols-3">
           {measurements.map(({ value, label }) => (
             <div key={label} className="reveal flex flex-col-reverse justify-end">
@@ -124,7 +123,7 @@ export default function HomePage() {
           ke mana pun.
         </p>
         <Link href="/download" className={`${primaryButton} mt-8`}>
-          Cobain Latara
+          Download Latara
         </Link>
       </section>
     </div>

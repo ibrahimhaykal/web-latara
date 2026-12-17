@@ -23,7 +23,7 @@ export const releases: [Release, ...Release[]] = [
     sha256: "1a3d5e2d6a0c77898f2149b6494d66528cb82ee0f9a2eb9522f9d57f1b410893",
     highlights: [
       "Pasang video, GIF, atau foto, bisa beda di tiap monitor",
-      "Tambah hujan, salju, atau gerakan yang ikut mouse",
+      "Tambah hujan, salju, atau efek yang ikut arah mouse",
       "Wallpaper yang ikut irama musik, kalem atau heboh",
       "Atur volume, kecepatan, kecerahan, zoom, dan posisi tiap wallpaper",
       "Simpan favorit, cari cepat, dan ganti wallpaper otomatis",

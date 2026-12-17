@@ -44,7 +44,7 @@ const questions = [
       "Tetap jalan. Kalau mau benar-benar menutup Latara, klik kanan ikonnya di dekat jam, lalu pilih Keluar.",
   },
   {
-    question: "Kok wallpapernya berhenti bergerak?",
+    question: "Kok wallpapernya berhenti sendiri?",
     answer:
       "Memang sengaja, biar hemat baterai. Latara berhenti saat wallpapernya tertutup aplikasi lain atau layar dikunci, lalu lanjut lagi saat desktop terlihat.",
   },
@@ -56,7 +56,7 @@ const questions = [
   {
     question: "Gimana cara menghapus Latara?",
     answer:
-      "Buka Settings Windows, pilih Apps, lalu Installed apps. Nanti kamu bisa pilih, koleksi wallpapernya mau disimpan atau ikut dihapus.",
+      "Buka Settings Windows, pilih Apps, lalu Installed apps. Cari Latara, lalu pilih Uninstall. Koleksi wallpapermu tetap tersimpan di laptop.",
   },
 ];
 
