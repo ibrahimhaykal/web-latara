@@ -28,13 +28,16 @@ export const releases: [Release, ...Release[]] = [
     version: "0.2.0",
     isBeta: true,
     date: "2026-12-17",
-    installerUrl: null,
-    installerSize: "4 MB",
-    sha256: "1dfb061f43a76567a0d84f28988b0e24ec50060ca18d980be07f933bca8b6490",
+    installerUrl:
+      "https://github.com/ibrahimhaykal/web-latara/releases/download/v0.2.0/Latara-0.2.0.msi",
+    installerSize: "5 MB",
+    sha256: "498cedca201e2ccb9dbba06a301b2c92d13a9c6bdcc2fd90adb5e50210a88089",
     changes: {
       New: [
         "Use a still picture from any wallpaper as your lock screen",
         "A new installer that lets you choose the folder and remembers it for updates",
+        "12 wallpapers included: lakes, forests, and deserts from dusk to night",
+        "Optional desktop shortcut, chosen during setup",
         "Delete all data button in Settings",
       ],
       Improved: [
