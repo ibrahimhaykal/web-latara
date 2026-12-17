@@ -38,7 +38,7 @@ function LogoMark() {
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-ground">
-      <nav className="mx-auto flex h-16 max-w-6xl items-center gap-x-6 px-5" aria-label="Utama">
+      <nav className="mx-auto flex h-16 max-w-6xl items-center gap-x-6 px-5" aria-label="Main">
         <Link
           href="/"
           className="logo-link mr-auto flex items-center gap-2.5 font-display text-2xl text-gold"
@@ -57,7 +57,7 @@ export function SiteFooter() {
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-5 py-10 text-sm text-muted">
         <p className="w-full sm:mr-auto sm:w-auto">
-          Latara {versionLabel(latestRelease)} untuk Windows 11
+          Latara {versionLabel(latestRelease)} for Windows 11
         </p>
         {siteLinks.map((link) => (
           <Link key={link.href} href={link.href} className="py-3 hover:text-ink">

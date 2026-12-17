@@ -1,34 +1,36 @@
-# Web Latara
+# Latara website
 
-Next.js dan Tailwind CSS. Semua halaman statis.
+Built with Next.js and Tailwind CSS. Every page is static.
+
+Latara comes from *latar*, the Indonesian word for background.
 
 ```sh
 npm install
 npm run dev
 ```
 
-Kalau `npm run build` gagal dengan pesan `useContext` di Windows, buka ulang
-terminalnya lewat `C:\...` (huruf besar). Next.js bermasalah kalau foldernya
-dibuka lewat `c:\...`.
+If `npm run build` fails on Windows with a `useContext` error, reopen the terminal from `C:\...`
+(uppercase). Next.js has trouble when the folder is opened as `c:\...`.
 
-## Merilis versi baru
+## Releasing a new version
 
-1. Unggah installer ke GitHub Releases. Jangan simpan di proyek web ini.
-2. Di `lib/releases.ts`, tambahkan versinya di urutan teratas: tanggal,
-   `installerUrl`, ukuran, SHA-256, dan daftar perubahannya.
-3. Deploy ulang. Halaman Download dan Changelog ikut berubah, dan aplikasi Latara yang sudah
-   terpasang memberi tahu penggunanya lewat `/latest-version.txt`.
+1. Upload the installer to GitHub Releases. Don't store it in this project.
+2. Add the version at the top of the list in `lib/releases.ts`: date, `installerUrl`, size, SHA-256,
+   and changes.
+3. Deploy again. The Download and Changelog pages update, and installed copies of Latara tell their
+   users through `/latest-version.txt`.
 
 ## Vercel
 
-- Hubungkan repo ini apa adanya. Vercel mengenali Next.js sendiri.
-- Analytics Umami ada di `app/layout.tsx`. Kalau domainnya berubah, ganti juga `data-domains`.
+- Connect this repo as is. Vercel detects Next.js by itself.
+- Umami analytics is in `app/layout.tsx`. If the domain changes, update `data-domains` too.
 
-## Form lapor bug
+## Bug report form
 
-Form di halaman Download mengirim email lewat SMTP Gmail. Isi variabel ini di Vercel (Settings →
-Environment Variables), atau di `.env.local` untuk mencoba di laptop. Jangan simpan nilainya di repo.
+The form on the Download page sends email through Gmail SMTP. Set these variables in Vercel
+(Settings → Environment Variables), or in `.env.local` to try it on your PC. Never store the values in
+the repo.
 
-- `SMTP_USER`: alamat Gmail pengirim
-- `SMTP_PASSWORD`: App Password Gmail, bukan password akun
-- `BUG_REPORT_TO`: alamat penerima laporan
+- `SMTP_USER`: the sending Gmail address
+- `SMTP_PASSWORD`: a Gmail App Password, not the account password
+- `BUG_REPORT_TO`: the address that receives reports

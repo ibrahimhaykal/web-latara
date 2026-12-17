@@ -13,15 +13,15 @@ const instrument = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Latara: wallpaper hidup untuk Windows", template: "%s | Latara" },
+  title: { default: "Latara: live wallpapers for Windows", template: "%s | Latara" },
   description:
-    "Bikin desktop Windows 11 kamu lebih hidup, tanpa bikin berat. Pasang video, GIF, atau foto favoritmu. Gratis.",
+    "More life. Less overhead. Turn your favorite videos, GIFs, and photos into live wallpapers for Windows 11. Free.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
-      lang="id"
+      lang="en"
       data-scroll-behavior="smooth"
       className={`${inter.variable} ${instrument.variable}`}
     >

@@ -1,4 +1,4 @@
-export type ChangeKind = "Fitur baru" | "Peningkatan" | "Perbaikan" | "Catatan";
+export type ChangeKind = "New" | "Improved" | "Fixed" | "Notes";
 
 /** Semua rilis Latara, terbaru di atas. Halaman Download dan Changelog membaca dari sini. */
 export type Release = {
@@ -15,35 +15,63 @@ export type Release = {
 
 /** Fitur utama yang ditampilkan di halaman Download. */
 export const mainFeatures = [
-  "Pasang video, GIF, atau foto, bisa beda di tiap monitor",
-  "Tambah hujan, salju, atau efek yang ikut arah mouse",
-  "Wallpaper yang ikut irama musik, kalem atau heboh",
-  "Atur volume, kecepatan, kecerahan, zoom, dan posisi tiap wallpaper",
-  "Simpan favorit, cari cepat, dan ganti wallpaper otomatis",
-  "Otomatis berhenti saat nggak terlihat, biar laptop tetap ringan",
+  "Use videos, GIFs, or photos, with a different one on each monitor",
+  "Add rain, snow, or motion that follows your mouse",
+  "Let your wallpaper move with your music, subtle or bold",
+  "Adjust volume, speed, brightness, zoom, and position for each wallpaper",
+  "Save favorites, search quickly, and change wallpapers automatically",
+  "Pauses when you can't see it, so your PC stays light",
 ];
 
 export const releases: [Release, ...Release[]] = [
   {
+    version: "0.2.0",
+    isBeta: true,
+    date: "2026-12-17",
+    installerUrl: null,
+    installerSize: "4 MB",
+    sha256: "1dfb061f43a76567a0d84f28988b0e24ec50060ca18d980be07f933bca8b6490",
+    changes: {
+      New: [
+        "Use a still picture from any wallpaper as your lock screen",
+        "A new installer that lets you choose the folder and remembers it for updates",
+        "Delete all data button in Settings",
+      ],
+      Improved: [
+        "Latara is now in English, from the app to the installer",
+        "Uninstalling asks whether to keep or delete your collection and settings",
+        "Updates and uninstalls close Latara for you",
+      ],
+      Fixed: [
+        "The gallery now opens when Latara is already running in the background",
+        "Uninstalling no longer leaves Latara in your startup apps",
+      ],
+      Notes: [
+        "Can't be installed yet while Smart App Control is on",
+        "When updating from 0.1.2, you may be asked to close Latara once",
+      ],
+    },
+  },
+  {
     version: "0.1.2",
     isBeta: true,
     date: "2026-12-17",
-    installerUrl:
-      "https://github.com/ibrahimhaykal/web-latara/releases/download/v0.1.2/Latara-0.1.2.msi",
+    installerUrl: null,
     installerSize: "4 MB",
     sha256: "0f68d2203b54e2dda98c602215cef59f2576c1423a1b72b47e1c0c902ed516e6",
     changes: {
-      "Fitur baru": ["Latara kasih tahu kalau ada versi baru. Kamu yang pilih mau pasang kapan"],
-      Peningkatan: [
-        "Installer sekarang pakai MSI, format resmi Windows",
-        "Nama penerbit haykal.dev tercantum di aplikasi dan installer",
+      New: ["Latara tells you when there is a new version. You choose when to install it"],
+      Improved: [
+        "The installer now uses MSI, the standard Windows format",
+        "The app and installer now show haykal.dev as the publisher",
       ],
-      Perbaikan: [
-        "Installer lama kami ganti karena ditandai beberapa antivirus. Kami menduga itu salah deteksi",
+      Fixed: [
+        "Replaced the old installer because some antivirus tools flagged it. We believe that was a false positive",
       ],
-      Catatan: [
-        "Belum bisa dipasang kalau Smart App Control di laptopmu menyala",
-        "Matikan Nyalakan bersama Windows di Settings Latara sebelum menghapus aplikasinya",
+      Notes: [
+        "We withdrew this version because the gallery could not open while Latara was already running. Use 0.2.0 instead",
+        "Can't be installed yet while Smart App Control is on",
+        "Turn off Start with Windows in Latara before uninstalling this version",
       ],
     },
   },
@@ -55,8 +83,8 @@ export const releases: [Release, ...Release[]] = [
     installerSize: "3 MB",
     sha256: "1a3d5e2d6a0c77898f2149b6494d66528cb82ee0f9a2eb9522f9d57f1b410893",
     changes: {
-      "Fitur baru": mainFeatures,
-      Catatan: ["Versi ini sudah kami tarik. Tunggu 0.1.2, ya"],
+      New: mainFeatures,
+      Notes: ["We withdrew this version. Use a newer one instead"],
     },
   },
 ];
@@ -68,8 +96,8 @@ export function versionLabel({ version, isBeta }: Release) {
 }
 
 export function formatReleaseDate(date: string | null) {
-  if (!date) return "Segera hadir";
-  return new Date(`${date}T00:00:00Z`).toLocaleDateString("id-ID", {
+  if (!date) return "Coming soon";
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
     dateStyle: "long",
     timeZone: "UTC",
   });

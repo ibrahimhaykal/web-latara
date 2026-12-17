@@ -30,7 +30,7 @@ export function BugReportForm({ buttonClassName }: { buttonClassName: string }) 
       const { message } = await response.json();
       setErrorMessage(message);
     } catch {
-      setErrorMessage("Laporanmu belum terkirim. Cek internetmu, terus coba lagi, ya.");
+      setErrorMessage("Your report wasn't sent. Check your connection and try again.");
     }
     setSendState("idle");
   }
@@ -38,7 +38,7 @@ export function BugReportForm({ buttonClassName }: { buttonClassName: string }) 
   if (sendState === "sent") {
     return (
       <p role="status" className="mt-6 max-w-xl rounded-lg border border-line bg-panel p-5">
-        Laporanmu sudah terkirim. Makasih, ya!
+        Your report has been sent. Thank you!
       </p>
     );
   }
@@ -46,7 +46,7 @@ export function BugReportForm({ buttonClassName }: { buttonClassName: string }) 
   return (
     <form onSubmit={sendReport} className="relative mt-6 grid max-w-xl gap-5">
       <label>
-        Apa yang terjadi?
+        What happened?
         <textarea
           name="description"
           required
@@ -56,15 +56,15 @@ export function BugReportForm({ buttonClassName }: { buttonClassName: string }) 
         />
       </label>
       <label>
-        Langkah sampai bug-nya muncul <span className="text-muted">(opsional)</span>
+        Steps to make the bug appear <span className="text-muted">(optional)</span>
         <textarea name="steps" rows={3} maxLength={bugReportLimits.steps} className={fieldStyle} />
       </label>
       <label>
-        Tipe laptop dan kartu grafis <span className="text-muted">(opsional)</span>
+        PC model and graphics card <span className="text-muted">(optional)</span>
         <input name="device" maxLength={bugReportLimits.device} className={fieldStyle} />
       </label>
       <label>
-        Emailmu, biar bisa kami balas <span className="text-muted">(opsional)</span>
+        Your email, so we can reply <span className="text-muted">(optional)</span>
         <input
           name="replyEmail"
           type="email"
@@ -86,7 +86,7 @@ export function BugReportForm({ buttonClassName }: { buttonClassName: string }) 
         disabled={sendState === "sending"}
         className={`${buttonClassName} justify-self-start disabled:opacity-60`}
       >
-        {sendState === "sending" ? "Mengirim…" : "Kirim laporan"}
+        {sendState === "sending" ? "Sending…" : "Send report"}
       </button>
     </form>
   );

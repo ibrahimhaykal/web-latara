@@ -2,74 +2,74 @@ import type { Metadata } from "next";
 import { PageTitle } from "@/components/site-frame";
 
 export const metadata: Metadata = {
-  title: "Panduan",
-  description: "Cara memasang wallpaper, mengatur efek, dan mengatasi masalah di Latara.",
+  title: "Guide",
+  description: "How to apply wallpapers, adjust effects, and solve problems in Latara.",
 };
 
 const guides = [
   {
-    title: "Pasang wallpaper pertamamu",
+    title: "Apply your first wallpaper",
     steps: [
-      "Buka Latara, lalu seret video, GIF, atau fotomu ke sana. Bisa juga lewat tombol Tambah wallpaper.",
-      "Klik wallpaper yang kamu suka.",
-      "Klik Pasang. Mau di satu layar aja? Pilih Per monitor dulu.",
+      "Open Latara and drag in a video, GIF, or photo. You can also click Add wallpaper.",
+      "Click the wallpaper you like.",
+      "Click Apply. Only want it on one screen? Choose Per monitor first.",
     ],
   },
   {
-    title: "Nyalakan efek dan irama musik",
+    title: "Turn on effects and music reaction",
     steps: [
-      "Klik wallpapernya, lalu klik Atur.",
-      "Mau hujan atau salju? Pilih di bagian Efek.",
-      "Mau ikut irama? Pilih Denyut atau Spektrum di Reaksi musik, lalu atur seberapa heboh di Kekuatan reaksi.",
+      "Click the wallpaper, then click Adjust.",
+      "Want rain or snow? Choose it under Effect.",
+      "Want it to follow your music? Choose Pulse or Spectrum under Music reaction, then set how strong it feels with Reaction strength.",
     ],
   },
   {
-    title: "Ganti wallpaper otomatis",
+    title: "Change wallpapers automatically",
     steps: [
-      "Klik Settings di kanan atas.",
-      "Pilih mau ganti tiap berapa lama, dari 5 menit sampai 1 jam.",
-      "Nyalakan Urutan acak biar ada kejutan, atau Favorit saja biar yang muncul cuma pilihanmu.",
+      "Click Settings in the top right.",
+      "Choose how often to change, from 5 minutes to 1 hour.",
+      "Turn on Shuffle for a surprise, or Favorites only to stick to the ones you love.",
     ],
   },
   {
-    title: "Balik ke wallpaper Windows",
-    steps: ["Klik Reset ke Windows di panel kiri. Tenang, koleksi dan pengaturanmu tetap aman."],
+    title: "Go back to your Windows wallpaper",
+    steps: ["Click Reset to Windows in the left panel. Your collection and settings are kept."],
   },
 ];
 
 const questions = [
   {
-    question: "Gimana cara memperbarui Latara?",
+    question: "How do I update Latara?",
     answer:
-      "Kalau ada versi baru, kabarnya muncul di bagian atas galeri. Klik Lihat pembaruan, download installernya, lalu pasang seperti biasa. Koleksi dan pengaturanmu tetap aman.",
+      "When there is a new version, a notice appears at the top of the gallery. Click View update, download the installer, and install it as usual. Your collection and settings are kept.",
   },
   {
-    question: "Kalau galerinya ditutup, wallpapernya tetap jalan?",
+    question: "Does my wallpaper keep running when I close the gallery?",
     answer:
-      "Tetap jalan. Kalau mau benar-benar menutup Latara, klik kanan ikonnya di dekat jam, lalu pilih Keluar.",
+      "Yes. To close Latara completely, right-click its icon near the clock and choose Quit.",
   },
   {
-    question: "Kok wallpapernya berhenti sendiri?",
+    question: "Why does my wallpaper stop by itself?",
     answer:
-      "Memang sengaja, biar hemat baterai. Latara berhenti saat wallpapernya tertutup aplikasi lain atau layar dikunci, lalu lanjut lagi saat desktop terlihat.",
+      "That's on purpose, to save battery. Latara pauses when another app covers the wallpaper or the screen is locked, then resumes when you can see your desktop.",
   },
   {
-    question: "Kok videoku nggak bisa dipasang?",
+    question: "Why won't my video work?",
     answer:
-      "Kemungkinan Windows kamu belum bisa memutar format itu. Ubah videonya ke MP4 (H.264), lalu coba pasang lagi.",
+      "Your Windows may not be able to play that format. Convert the video to MP4 (H.264), then try again.",
   },
   {
-    question: "Gimana cara menghapus Latara?",
+    question: "How do I uninstall Latara?",
     answer:
-      "Matikan Nyalakan bersama Windows di Settings Latara. Lalu buka Settings Windows, pilih Apps, Installed apps. Cari Latara, lalu pilih Uninstall. Koleksi wallpapermu tetap tersimpan di laptop.",
+      "Open Windows Settings, then Apps, then Installed apps. Find Latara and choose Uninstall. You'll be asked about your data: choose No to keep your collection and settings for next time, or Yes to delete them permanently. Your original files in other folders are not touched.",
   },
 ];
 
 export default function DocsPage() {
   return (
     <div className="mx-auto max-w-6xl px-5 pb-24">
-      <PageTitle title="Panduan">
-        Baru pertama pakai Latara? Mulai dari sini. Cuma beberapa klik, kok.
+      <PageTitle title="Guide">
+        New to Latara? Start here. It only takes a few clicks.
       </PageTitle>
       <div className="grid gap-x-12 md:grid-cols-2">
         {guides.map(({ title, steps }) => (
@@ -83,7 +83,7 @@ export default function DocsPage() {
           </section>
         ))}
       </div>
-      <h2 className="pt-12 pb-6 font-display text-4xl">Yang sering ditanyakan</h2>
+      <h2 className="pt-12 pb-6 font-display text-4xl">Common questions</h2>
       <div className="border-b border-line">
         {questions.map(({ question, answer }) => (
           // `name` yang sama membuat hanya satu jawaban terbuka dalam satu waktu.

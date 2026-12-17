@@ -1,6 +1,6 @@
 export const siteLinks = [
-  { href: "/#fitur", label: "Fitur" },
+  { href: "/#features", label: "Features" },
   { href: "/changelog", label: "Changelog" },
-  { href: "/docs", label: "Panduan" },
-  { href: "/download#lapor-bug", label: "Lapor bug" },
+  { href: "/docs", label: "Guide" },
+  { href: "/download#report-bug", label: "Report a bug" },
 ];

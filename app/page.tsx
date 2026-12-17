@@ -7,38 +7,38 @@ import { latestRelease, versionLabel } from "@/lib/releases";
 
 const features = [
   {
-    title: "Jadikan video favoritmu wallpaper",
-    description: "GIF dan foto juga bisa. Tinggal seret filenya ke Latara, klik Pasang, selesai.",
+    title: "Turn your favorite video into a wallpaper",
+    description: "GIFs and photos work too. Drag a file into Latara, click Apply, and you're done.",
   },
   {
-    title: "Ikut irama lagumu",
-    description: "Putar lagu, wallpapermu ikut berdenyut. Mau kalem atau heboh, kamu yang atur.",
+    title: "Moves with your music",
+    description: "Play a song and your wallpaper pulses along. Keep it subtle or turn it all the way up.",
   },
   {
-    title: "Tambah hujan atau salju",
-    description: "Foto biasa pun jadi terasa hidup. Gambarnya juga bisa ikut arah mouse kamu.",
+    title: "Add rain or snow",
+    description: "Even a plain photo feels alive. The picture can follow your mouse, too.",
   },
   {
-    title: "Beda monitor, beda wallpaper",
+    title: "A different look for every monitor",
     description:
-      "Punya dua layar? Samakan semuanya, atau pilih wallpaper sendiri untuk tiap layar.",
+      "Got two screens? Use one wallpaper everywhere, or pick one for each.",
   },
   {
-    title: "Atur sampai pas",
+    title: "Adjust it until it fits",
     description:
-      "Terlalu terang? Terlalu cepat? Geser sedikit, beres. Latara ingat pengaturan tiap wallpaper.",
+      "Too bright? Too fast? Move a slider. Latara remembers the settings for each wallpaper.",
   },
   {
-    title: "Ganti suasana otomatis",
+    title: "A fresh view, automatically",
     description:
-      "Biar nggak bosan, wallpaper bisa berganti sendiri, dari tiap 5 menit sampai tiap 1 jam.",
+      "Let your wallpaper change on its own, from every 5 minutes to every hour.",
   },
 ];
 
 const measurements = [
-  { value: "100–140 MB", label: "RAM yang dipakai saat video 1080p jalan di dua monitor" },
-  { value: "< 1%", label: "CPU yang dipakai saat video itu jalan" },
-  { value: "< 10 MB", label: "RAM yang dipakai setelah wallpaper tertutup lebih dari satu menit" },
+  { value: "100–140 MB", label: "RAM used while a 1080p video plays on two monitors" },
+  { value: "< 1%", label: "CPU used while that video plays" },
+  { value: "< 10 MB", label: "RAM used once the wallpaper has been covered for over a minute" },
 ];
 
 export default function HomePage() {
@@ -46,29 +46,29 @@ export default function HomePage() {
     <div className="mx-auto max-w-6xl px-5">
       <section className="hero pt-16 pb-10 sm:pt-24">
         <h1 className="font-display text-[clamp(3rem,9vw,5.5rem)] leading-[0.98] text-balance">
-          Desktop lebih <em className="text-gold">hidup</em>, tanpa bikin berat.
+          More <em className="text-gold">life</em>. Less overhead.
         </h1>
         <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-muted">
-          Pasang video, GIF, atau foto favoritmu jadi wallpaper hidup. Tambah hujan, salju, atau
-          biarkan ikut irama lagu yang kamu putar.
+          Turn your favorite videos, GIFs, and photos into live wallpapers. Add rain or snow, or let them
+          move with the music you play.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/download" className={primaryButton}>
             Download Latara
           </Link>
-          <Link href="#fitur" className={secondaryButton}>
-            Jelajahi fitur
+          <Link href="#features" className={secondaryButton}>
+            Explore features
           </Link>
         </div>
         <p className="mt-5 text-sm text-muted">
-          Untuk Windows 11 64-bit · Versi {versionLabel(latestRelease)}
+          For Windows 11 64-bit · Version {versionLabel(latestRelease)}
         </p>
       </section>
 
       <WallpaperDemo />
 
-      <section id="fitur" className="pt-24 sm:pt-32">
-        <SectionTitle>Desktop kamu, cara kamu</SectionTitle>
+      <section id="features" className="pt-24 sm:pt-32">
+        <SectionTitle>Your desktop, your way</SectionTitle>
         <dl className="mt-10 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
           {features.map(({ title, description }) => (
             <div
@@ -83,14 +83,14 @@ export default function HomePage() {
       </section>
 
       <section className="pt-20 sm:pt-28">
-        <SectionTitle>Pilih, klik, terpasang</SectionTitle>
+        <SectionTitle>Pick it, click it, done</SectionTitle>
         <p className="reveal mt-4 max-w-[60ch] text-lg text-muted">
-          Semua wallpapermu ada di satu tempat. Lihat dulu pratinjaunya, klik Pasang kalau sudah
-          cocok, lalu tutup galerinya. Wallpapermu tetap jalan.
+          All your wallpapers live in one place. Preview one, click Apply when it feels right, then close
+          the gallery. Your wallpaper keeps running.
         </p>
         <Image
-          src="/img/galeri-0.1.0.png"
-          alt="Galeri Latara: daftar monitor dan pratinjau di kiri, koleksi wallpaper di kanan"
+          src="/img/gallery-0.2.0.png"
+          alt="Latara gallery: monitors and preview on the left, wallpaper collection on the right"
           width={1550}
           height={950}
           sizes="(min-width: 1152px) 1112px, 100vw"
@@ -99,7 +99,7 @@ export default function HomePage() {
       </section>
 
       <section className="pt-24 sm:pt-32">
-        <SectionTitle>Wallpaper hidup, tanpa bikin komputer terasa berat</SectionTitle>
+        <SectionTitle>Live wallpapers that stay light on your PC</SectionTitle>
         <dl className="mt-10 grid gap-8 sm:grid-cols-3">
           {measurements.map(({ value, label }) => (
             <div key={label} className="reveal flex flex-col-reverse justify-end">
@@ -109,19 +109,26 @@ export default function HomePage() {
           ))}
         </dl>
         <p className="mt-8 text-sm text-muted">
-          Kamu lagi buka aplikasi lain? Latara otomatis berhenti dulu, lalu lanjut saat desktop
-          terlihat lagi. Angka di atas kami ukur di satu laptop Windows 11 dengan galeri tertutup,
-          jadi hasil di laptopmu bisa berbeda.
+          Working in another app? Latara pauses when the wallpaper is covered and resumes when you can see
+          your desktop again. We measured these numbers on one Windows 11 laptop with the gallery closed,
+          so yours may differ.
+        </p>
+      </section>
+
+      <section className="pt-24 sm:pt-32">
+        <SectionTitle>Why “Latara”?</SectionTitle>
+        <p className="reveal mt-4 max-w-[60ch] text-lg leading-relaxed text-muted">
+          It comes from <em>latar</em>, the Indonesian word for background. That&apos;s the part of
+          your screen we want to bring to life.
         </p>
       </section>
 
       <section className="reveal my-24 rounded-2xl border border-line bg-panel p-8 sm:my-32 sm:p-14">
-        <SectionTitle>Yang di laptopmu, tetap di laptopmu</SectionTitle>
+        <SectionTitle>What's on your PC stays on your PC</SectionTitle>
         <p className="reveal mt-4 max-w-[62ch] text-lg leading-relaxed text-muted">
-          Nggak perlu bikin akun. Internet cuma dipakai buat cek versi baru, paling sering sekali
-          sehari, dan bisa kamu matikan di Settings. Supaya bisa ikut irama, Latara membaca suara
-          yang keluar dari speaker, bukan dari mikrofon. Suaranya nggak disimpan dan nggak dikirim
-          ke mana pun.
+          No account needed. Latara only goes online to check for a new version, at most once a day, and
+          you can turn that off in Settings. To move with your music, it reads the sound going to your
+          speakers, not your microphone. That sound is never saved or sent anywhere.
         </p>
         <Link href="/download" className={`${primaryButton} mt-8`}>
           Download Latara

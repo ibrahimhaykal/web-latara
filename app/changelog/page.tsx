@@ -4,14 +4,14 @@ import { formatReleaseDate, releases, versionLabel } from "@/lib/releases";
 
 export const metadata: Metadata = {
   title: "Changelog",
-  description: "Riwayat versi dan perubahan Latara.",
+  description: "Latara version history and changes.",
 };
 
 export default function ChangelogPage() {
   return (
     <div className="mx-auto max-w-6xl px-5 pb-24">
-      <PageTitle title="Apa yang baru?">
-        Semua fitur baru dan perbaikan di Latara, dari yang paling baru.
+      <PageTitle title="What's new">
+        Every new feature and fix in Latara, newest first.
       </PageTitle>
       {releases.map((release) => (
         <article

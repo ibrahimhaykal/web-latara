@@ -23,18 +23,18 @@ function isFromThisSite(request: Request) {
 }
 
 export async function POST(request: Request) {
-  if (!isFromThisSite(request)) return failure("Laporan ditolak.", 403);
+  if (!isFromThisSite(request)) return failure("Report rejected.", 403);
 
   const rawBody = await request.text();
-  if (rawBody.length > maxRequestLength) return failure("Laporannya kepanjangan.", 413);
+  if (rawBody.length > maxRequestLength) return failure("Your report is too long.", 413);
 
   let form: Record<string, unknown>;
   try {
     const parsed: unknown = JSON.parse(rawBody);
-    if (typeof parsed !== "object" || parsed === null) throw new Error("bukan objek");
+    if (typeof parsed !== "object" || parsed === null) throw new Error("not an object");
     form = parsed as Record<string, unknown>;
   } catch {
-    return failure("Laporannya nggak terbaca.", 400);
+    return failure("We couldn't read your report.", 400);
   }
 
   // Bot diberi jawaban berhasil supaya tidak mencoba cara lain.
@@ -45,23 +45,23 @@ export async function POST(request: Request) {
   const device = readText(form, "device");
   const replyEmail = readText(form, "replyEmail");
 
-  if (!description) return failure("Ceritain dulu apa yang terjadi, ya.", 400);
+  if (!description) return failure("Tell us what happened first.", 400);
   if (
     description.length > bugReportLimits.description ||
     steps.length > bugReportLimits.steps ||
     device.length > bugReportLimits.device ||
     replyEmail.length > bugReportLimits.replyEmail
   ) {
-    return failure("Laporannya kepanjangan.", 400);
+    return failure("Your report is too long.", 400);
   }
   if (replyEmail && !emailPattern.test(replyEmail)) {
-    return failure("Cek lagi alamat emailmu, ya.", 400);
+    return failure("Check your email address.", 400);
   }
 
   const { SMTP_USER, SMTP_PASSWORD, BUG_REPORT_TO } = process.env;
   if (!SMTP_USER || !SMTP_PASSWORD || !BUG_REPORT_TO) {
-    console.error("SMTP_USER, SMTP_PASSWORD, atau BUG_REPORT_TO belum diisi.");
-    return failure("Laporanmu belum terkirim. Coba lagi nanti, ya.", 503);
+    console.error("SMTP_USER, SMTP_PASSWORD, or BUG_REPORT_TO is not set.");
+    return failure("Your report wasn't sent. Try again later.", 503);
   }
 
   const gmail = nodemailer.createTransport({
@@ -77,20 +77,20 @@ export async function POST(request: Request) {
 
   try {
     await gmail.sendMail({
-      from: { name: "Laporan Bug Latara", address: SMTP_USER },
+      from: { name: "Latara Bug Report", address: SMTP_USER },
       to: BUG_REPORT_TO,
       replyTo: replyEmail || undefined,
-      subject: `Laporan bug Latara ${versionLabel(latestRelease)}`,
+      subject: `Latara bug report ${versionLabel(latestRelease)}`,
       text: [
-        `Apa yang terjadi:\n${description}`,
-        `Langkah sampai bug-nya muncul:\n${steps || "-"}`,
-        `Laptop dan kartu grafis:\n${device || "-"}`,
-        `Email pelapor:\n${replyEmail || "-"}`,
+        `What happened:\n${description}`,
+        `Steps:\n${steps || "-"}`,
+        `PC and graphics card:\n${device || "-"}`,
+        `Reporter email:\n${replyEmail || "-"}`,
       ].join("\n\n"),
     });
   } catch (error) {
-    console.error("Laporan bug gagal dikirim:", error instanceof Error ? error.message : error);
-    return failure("Laporanmu belum terkirim. Coba lagi nanti, ya.", 502);
+    console.error("Could not send the bug report:", error instanceof Error ? error.message : error);
+    return failure("Your report wasn't sent. Try again later.", 502);
   }
   return Response.json({ sent: true });
 }

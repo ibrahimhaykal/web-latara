@@ -27,8 +27,8 @@ function useIsSectionActive(pathname: string, page: string, sectionId: string) {
 
 export function SiteNav() {
   const pathname = usePathname();
-  const isFeatureSectionActive = useIsSectionActive(pathname, "/", "fitur");
-  const isBugReportActive = useIsSectionActive(pathname, "/download", "lapor-bug");
+  const isFeatureSectionActive = useIsSectionActive(pathname, "/", "features");
+  const isBugReportActive = useIsSectionActive(pathname, "/download", "report-bug");
   const isDownloadPage = pathname === "/download";
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -56,8 +56,8 @@ export function SiteNav() {
   }, [isMenuOpen]);
 
   const currentValue = (href: string) => {
-    if (href === "/#fitur") return isFeatureSectionActive ? "location" : undefined;
-    if (href === "/download#lapor-bug") return isBugReportActive ? "location" : undefined;
+    if (href === "/#features") return isFeatureSectionActive ? "location" : undefined;
+    if (href === "/download#report-bug") return isBugReportActive ? "location" : undefined;
     return pathname === href ? "page" : undefined;
   };
 
@@ -83,7 +83,7 @@ export function SiteNav() {
       <button
         ref={menuButtonRef}
         type="button"
-        aria-label={isMenuOpen ? "Tutup menu" : "Buka menu"}
+        aria-label={isMenuOpen ? "Close menu" : "Open menu"}
         aria-expanded={isMenuOpen}
         aria-controls="mobile-menu"
         onClick={() => setIsMenuOpen(!isMenuOpen)}

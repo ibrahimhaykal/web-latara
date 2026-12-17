@@ -7,10 +7,10 @@ import { compileDemo } from "@/lib/wallpaper-shader";
 const PICTURE_URL = "/img/senja-danau.jpg";
 
 const modes = [
-  { id: 1, label: "Hujan" },
-  { id: 2, label: "Salju" },
-  { id: 3, label: "Denyut" },
-  { id: 4, label: "Spektrum" },
+  { id: 1, label: "Rain" },
+  { id: 2, label: "Snow" },
+  { id: 3, label: "Pulse" },
+  { id: 4, label: "Spectrum" },
 ];
 
 /** Musik tiruan 110 BPM: bas di awal tiap ketukan, nada tinggi di antaranya. */
@@ -107,7 +107,7 @@ export function WallpaperDemo() {
       <div className="grow-on-scroll relative aspect-[4/3] overflow-hidden rounded-xl border border-line bg-panel sm:aspect-video">
         <Image
           src={PICTURE_URL}
-          alt="Wallpaper danau saat senja dengan gunung dan pohon pinus"
+          alt="Wallpaper of a lake at dusk with mountains and pine trees"
           fill
           priority
           sizes="(min-width: 1152px) 1112px, 100vw"
@@ -136,10 +136,10 @@ export function WallpaperDemo() {
           onClick={() => setIsPaused(!isPaused)}
           className="min-h-11 cursor-pointer rounded-lg px-4 text-sm text-muted hover:text-ink"
         >
-          {isPaused ? "Putar" : "Jeda"}
+          {isPaused ? "Play" : "Pause"}
         </button>
         <span className="text-sm text-muted sm:ml-auto">
-          Cobain langsung di sini. Iramanya cuma simulasi.
+          Try it right here. The music is simulated.
         </span>
       </figcaption>
     </figure>
