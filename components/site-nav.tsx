@@ -5,12 +5,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { siteLinks } from "@/lib/site-links";
 
-/** `true` selama bagian Fitur melewati tengah layar di halaman utama. */
-function useIsFeatureSectionActive(pathname: string) {
+/** `true` selama bagian itu melewati tengah layar di halamannya. */
+function useIsSectionActive(pathname: string, page: string, sectionId: string) {
   const [isActive, setIsActive] = useState(false);
 
   useEffect(() => {
-    const section = pathname === "/" ? document.getElementById("fitur") : null;
+    const section = pathname === page ? document.getElementById(sectionId) : null;
     if (!section) return;
     const observer = new IntersectionObserver(([entry]) => setIsActive(entry.isIntersecting), {
       rootMargin: "-45% 0px -45% 0px",
@@ -20,14 +20,15 @@ function useIsFeatureSectionActive(pathname: string) {
       observer.disconnect();
       setIsActive(false);
     };
-  }, [pathname]);
+  }, [pathname, page, sectionId]);
 
   return isActive;
 }
 
 export function SiteNav() {
   const pathname = usePathname();
-  const isFeatureSectionActive = useIsFeatureSectionActive(pathname);
+  const isFeatureSectionActive = useIsSectionActive(pathname, "/", "fitur");
+  const isBugReportActive = useIsSectionActive(pathname, "/download", "lapor-bug");
   const isDownloadPage = pathname === "/download";
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -56,6 +57,7 @@ export function SiteNav() {
 
   const currentValue = (href: string) => {
     if (href === "/#fitur") return isFeatureSectionActive ? "location" : undefined;
+    if (href === "/download#lapor-bug") return isBugReportActive ? "location" : undefined;
     return pathname === href ? "page" : undefined;
   };
 

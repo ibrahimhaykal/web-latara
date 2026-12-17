@@ -1,3 +1,5 @@
+export type ChangeKind = "Fitur baru" | "Peningkatan" | "Perbaikan" | "Catatan";
+
 /** Semua rilis Latara, terbaru di atas. Halaman Download dan Changelog membaca dari sini. */
 export type Release = {
   version: string;
@@ -8,27 +10,52 @@ export type Release = {
   installerUrl: string | null;
   installerSize: string;
   sha256: string;
-  highlights: string[];
+  changes: Partial<Record<ChangeKind, string[]>>;
 };
 
+/** Fitur utama yang ditampilkan di halaman Download. */
+export const mainFeatures = [
+  "Pasang video, GIF, atau foto, bisa beda di tiap monitor",
+  "Tambah hujan, salju, atau efek yang ikut arah mouse",
+  "Wallpaper yang ikut irama musik, kalem atau heboh",
+  "Atur volume, kecepatan, kecerahan, zoom, dan posisi tiap wallpaper",
+  "Simpan favorit, cari cepat, dan ganti wallpaper otomatis",
+  "Otomatis berhenti saat nggak terlihat, biar laptop tetap ringan",
+];
+
 export const releases: [Release, ...Release[]] = [
+  {
+    version: "0.1.1",
+    isBeta: true,
+    date: null,
+    installerUrl: null,
+    installerSize: "4 MB",
+    sha256: "34c5f414dd7f1090803da7b84944462da8a908eed0fcd2fd8832c233b15af503",
+    changes: {
+      Peningkatan: [
+        "Installer sekarang pakai MSI, format resmi Windows",
+        "Nama penerbit haykal.dev tercantum di aplikasi dan installer",
+      ],
+      Perbaikan: [
+        "Installer lama kami ganti karena ditandai beberapa antivirus. Kami menduga itu salah deteksi",
+      ],
+      Catatan: [
+        "Belum bisa dipasang kalau Smart App Control di laptopmu menyala",
+        "Matikan Nyalakan bersama Windows di Settings Latara sebelum menghapus aplikasinya",
+      ],
+    },
+  },
   {
     version: "0.1.0",
     isBeta: true,
     date: "2026-12-17",
-    // Ditutup sampai pemeriksaan deteksi antivirus selesai. Tautan 0.1.0:
-    // https://github.com/ibrahimhaykal/web-latara/releases/download/v.0.1.0/Latara-Setup-0.1.0.exe
     installerUrl: null,
     installerSize: "3 MB",
     sha256: "1a3d5e2d6a0c77898f2149b6494d66528cb82ee0f9a2eb9522f9d57f1b410893",
-    highlights: [
-      "Pasang video, GIF, atau foto, bisa beda di tiap monitor",
-      "Tambah hujan, salju, atau efek yang ikut arah mouse",
-      "Wallpaper yang ikut irama musik, kalem atau heboh",
-      "Atur volume, kecepatan, kecerahan, zoom, dan posisi tiap wallpaper",
-      "Simpan favorit, cari cepat, dan ganti wallpaper otomatis",
-      "Otomatis berhenti saat nggak terlihat, biar laptop tetap ringan",
-    ],
+    changes: {
+      "Fitur baru": mainFeatures,
+      Catatan: ["Versi ini sudah kami tarik. Tunggu 0.1.1, ya"],
+    },
   },
 ];
 

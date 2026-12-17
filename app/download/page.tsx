@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BugReportForm } from "@/components/bug-report-form";
 import { PageTitle, primaryButton, secondaryButton } from "@/components/site-frame";
-import { formatReleaseDate, latestRelease, versionLabel } from "@/lib/releases";
+import { formatReleaseDate, latestRelease, mainFeatures, versionLabel } from "@/lib/releases";
 
 export const metadata: Metadata = {
   title: "Download",
@@ -20,7 +20,7 @@ const requirements = [
 ];
 
 export default function DownloadPage() {
-  const { date, installerUrl, installerSize, sha256, highlights } = latestRelease;
+  const { date, installerUrl, installerSize, sha256 } = latestRelease;
   return (
     <div className="mx-auto max-w-6xl px-5 pb-24">
       <PageTitle title="Download Latara">
@@ -57,15 +57,14 @@ export default function DownloadPage() {
             </>
           ) : (
             <p className="mt-6 rounded-lg border border-line bg-card p-4">
-              Download kami tutup sementara. Beberapa antivirus menandai installer ini, dan kami
-              sedang memeriksanya.
+              Versi ini masih kami uji. Tombol download-nya muncul di sini setelah siap, ya.
             </p>
           )}
         </div>
         <div>
           <h2 className="text-lg font-semibold">Yang bisa kamu coba</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-muted marker:text-gold">
-            {highlights.map((highlight) => (
+            {mainFeatures.map((highlight) => (
               <li key={highlight}>{highlight}</li>
             ))}
           </ul>

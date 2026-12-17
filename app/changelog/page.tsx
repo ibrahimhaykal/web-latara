@@ -22,11 +22,20 @@ export default function ChangelogPage() {
             <h2 className="font-display text-4xl text-gold">{versionLabel(release)}</h2>
             <p className="mt-1 text-muted">{formatReleaseDate(release.date)}</p>
           </header>
-          <ul className="list-disc space-y-3 pl-5 text-lg marker:text-gold">
-            {release.highlights.map((highlight) => (
-              <li key={highlight}>{highlight}</li>
+          <div className="space-y-8">
+            {Object.entries(release.changes).map(([kind, items]) => (
+              <section key={kind}>
+                <h3 className="inline-block rounded-full border border-line px-3 py-1 text-sm font-semibold text-gold">
+                  {kind}
+                </h3>
+                <ul className="mt-4 list-disc space-y-3 pl-5 text-lg marker:text-gold">
+                  {items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </section>
             ))}
-          </ul>
+          </div>
         </article>
       ))}
     </div>

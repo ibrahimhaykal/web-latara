@@ -56,7 +56,7 @@ const questions = [
   {
     question: "Gimana cara menghapus Latara?",
     answer:
-      "Buka Settings Windows, pilih Apps, lalu Installed apps. Cari Latara, lalu pilih Uninstall. Koleksi wallpapermu tetap tersimpan di laptop.",
+      "Matikan Nyalakan bersama Windows di Settings Latara. Lalu buka Settings Windows, pilih Apps, Installed apps. Cari Latara, lalu pilih Uninstall. Koleksi wallpapermu tetap tersimpan di laptop.",
   },
 ];
 
