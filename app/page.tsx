@@ -118,7 +118,8 @@ export default function HomePage() {
       <section className="reveal my-24 rounded-2xl border border-line bg-panel p-8 sm:my-32 sm:p-14">
         <SectionTitle>Yang di laptopmu, tetap di laptopmu</SectionTitle>
         <p className="reveal mt-4 max-w-[62ch] text-lg leading-relaxed text-muted">
-          Nggak perlu bikin akun, nggak perlu internet. Supaya bisa ikut irama, Latara membaca suara
+          Nggak perlu bikin akun. Internet cuma dipakai buat cek versi baru, paling sering sekali
+          sehari, dan bisa kamu matikan di Settings. Supaya bisa ikut irama, Latara membaca suara
           yang keluar dari speaker, bukan dari mikrofon. Suaranya nggak disimpan dan nggak dikirim
           ke mana pun.
         </p>

@@ -16,7 +16,8 @@ dibuka lewat `c:\...`.
 1. Unggah installer ke GitHub Releases. Jangan simpan di proyek web ini.
 2. Di `lib/releases.ts`, tambahkan versinya di urutan teratas: tanggal,
    `installerUrl`, ukuran, SHA-256, dan daftar perubahannya.
-3. Deploy ulang. Halaman Download dan Changelog ikut berubah.
+3. Deploy ulang. Halaman Download dan Changelog ikut berubah, dan aplikasi Latara yang sudah
+   terpasang memberi tahu penggunanya lewat `/latest-version.txt`.
 
 ## Vercel
 

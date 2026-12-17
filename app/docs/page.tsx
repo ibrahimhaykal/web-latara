@@ -39,6 +39,11 @@ const guides = [
 
 const questions = [
   {
+    question: "Gimana cara memperbarui Latara?",
+    answer:
+      "Kalau ada versi baru, kabarnya muncul di bagian atas galeri. Klik Lihat pembaruan, download installernya, lalu pasang seperti biasa. Koleksi dan pengaturanmu tetap aman.",
+  },
+  {
     question: "Kalau galerinya ditutup, wallpapernya tetap jalan?",
     answer:
       "Tetap jalan. Kalau mau benar-benar menutup Latara, klik kanan ikonnya di dekat jam, lalu pilih Keluar.",

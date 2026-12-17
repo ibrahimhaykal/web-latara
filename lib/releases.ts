@@ -25,13 +25,14 @@ export const mainFeatures = [
 
 export const releases: [Release, ...Release[]] = [
   {
-    version: "0.1.1",
+    version: "0.1.2",
     isBeta: true,
     date: null,
     installerUrl: null,
     installerSize: "4 MB",
-    sha256: "34c5f414dd7f1090803da7b84944462da8a908eed0fcd2fd8832c233b15af503",
+    sha256: "0f68d2203b54e2dda98c602215cef59f2576c1423a1b72b47e1c0c902ed516e6",
     changes: {
+      "Fitur baru": ["Latara kasih tahu kalau ada versi baru. Kamu yang pilih mau pasang kapan"],
       Peningkatan: [
         "Installer sekarang pakai MSI, format resmi Windows",
         "Nama penerbit haykal.dev tercantum di aplikasi dan installer",
@@ -54,7 +55,7 @@ export const releases: [Release, ...Release[]] = [
     sha256: "1a3d5e2d6a0c77898f2149b6494d66528cb82ee0f9a2eb9522f9d57f1b410893",
     changes: {
       "Fitur baru": mainFeatures,
-      Catatan: ["Versi ini sudah kami tarik. Tunggu 0.1.1, ya"],
+      Catatan: ["Versi ini sudah kami tarik. Tunggu 0.1.2, ya"],
     },
   },
 ];
