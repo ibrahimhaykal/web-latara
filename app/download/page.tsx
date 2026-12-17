@@ -43,7 +43,12 @@ export default function DownloadPage() {
           )}
           {installerUrl ? (
             <>
-              <a href={installerUrl} className={`${primaryButton} mt-6`}>
+              <a
+                href={installerUrl}
+                data-umami-event="download-installer"
+                data-umami-event-version={latestRelease.version}
+                className={`${primaryButton} mt-6`}
+              >
                 Download gratis
               </a>
               <p className="mt-4 text-sm text-muted">
