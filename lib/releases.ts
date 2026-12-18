@@ -25,6 +25,28 @@ export const mainFeatures = [
 
 export const releases: [Release, ...Release[]] = [
   {
+    version: "0.3.0",
+    isBeta: true,
+    date: null,
+    installerUrl: null,
+    installerSize: "5 MB",
+    sha256: "31b95f96beb50e50c2a0b128ee0150009c159e2d676a360ee6d0ffd59f3f3dcd",
+    changes: {
+      New: [
+        "Glass widgets on your desktop: digital clock, analog clock, calendar, weather, tasks, notes, and music",
+        "Drag a widget anywhere on your desktop, or close it right there",
+        "Edit your tasks and notes right on the widget, and tick off what's done",
+        "The music widget shows what's playing in Spotify, YouTube, and other apps, with synced lyrics",
+        "Control the volume of the playing app and see how far into the song you are",
+        "Widgets switch between light and dark with the time of day",
+      ],
+      Notes: [
+        "Jumping to another part of a song doesn't work with Spotify yet",
+        "Can't be installed yet while Smart App Control is on",
+      ],
+    },
+  },
+  {
     version: "0.2.1",
     isBeta: true,
     date: "2026-12-17",
