@@ -27,5 +27,6 @@ Latara comes from *latar*, the Indonesian word for background.
 - Rain, snow, and motion that follows your mouse or your music
 - Glass widgets: clocks, calendar, weather, tasks, notes, and music with lyrics
 - Your wallpaper on the lock screen too
+- And much more coming in the next updates :) 
 
 This repository holds the Latara website and its releases.
