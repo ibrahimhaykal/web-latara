@@ -25,6 +25,22 @@ export const mainFeatures = [
 
 export const releases: [Release, ...Release[]] = [
   {
+    version: "0.3.1",
+    isBeta: true,
+    date: null,
+    installerUrl: null,
+    installerSize: "5 MB",
+    sha256: "d0dd9ecbba9042cd827a6491ce977b99586cd2d030ce760f786b8cc3eb647780",
+    changes: {
+      New: ["Lock your widgets in place, so a stray click can't move or close them"],
+      Improved: ["Dragging a widget is smooth now, even on battery"],
+      Fixed: [
+        "Widgets now stay where you put them, even after you change the wallpaper",
+      ],
+      Notes: ["Can't be installed yet while Smart App Control is on"],
+    },
+  },
+  {
     version: "0.3.0",
     isBeta: true,
     date: "2026-12-18",
