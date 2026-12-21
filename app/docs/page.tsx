@@ -59,6 +59,11 @@ const questions = [
       "Your Windows may not be able to play that format. Convert the video to MP4 (H.264), then try again.",
   },
   {
+    question: "Why can't I jump to another part of a Spotify song from the Music widget?",
+    answer:
+      "Spotify only shares the song's position with Windows when one setting is on. In Spotify, open Settings, find Display, and turn on Show desktop overlay when using media keys. Then quit Spotify completely and open it again. After that, you can drag the song bar, and the time shown matches Spotify exactly.",
+  },
+  {
     question: "How do I uninstall Latara?",
     answer:
       "Open Windows Settings, then Apps, then Installed apps. Find Latara and choose Uninstall. You'll be asked about your data: choose No to keep your collection and settings for next time, or Yes to delete them permanently. Your original files in other folders are not touched.",
