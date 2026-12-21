@@ -25,6 +25,26 @@ export const mainFeatures = [
 
 export const releases: [Release, ...Release[]] = [
   {
+    version: "0.3.3",
+    isBeta: true,
+    date: null,
+    installerUrl: null,
+    installerSize: "5 MB",
+    sha256: "b1428b5a5ed2719ee5eb8b2098f06f0b5dde5f8d109b28cb90a4bdc3bbd6a192",
+    changes: {
+      New: ["Update Latara right from the app. Click Update now when a new version is out"],
+      Improved: [
+        "Lyrics now match the exact version of the song you're playing",
+        "When the right lyrics can't be found, the Music widget says so instead of showing the wrong ones",
+      ],
+      Fixed: ["The play and pause button in the Music widget switches right away"],
+      Notes: [
+        "Updating from the app works from 0.3.3 on. To get 0.3.3, download it here once",
+        "Can't be installed yet while Smart App Control is on",
+      ],
+    },
+  },
+  {
     version: "0.3.2",
     isBeta: true,
     date: "2026-12-21",
