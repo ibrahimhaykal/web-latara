@@ -25,6 +25,22 @@ export const mainFeatures = [
 
 export const releases: [Release, ...Release[]] = [
   {
+    version: "0.3.2",
+    isBeta: true,
+    date: null,
+    installerUrl: null,
+    installerSize: "5 MB",
+    sha256: "41decae912a2722700728196a3a83d9e901800967a8634d66cb023955a35e662",
+    changes: {
+      New: [
+        "With two monitors, each widget lives on one screen. Drag it across to move it",
+        "Your Windows wallpaper can now have widgets, rain or snow, and its own brightness and zoom",
+      ],
+      Improved: ["Picture wallpapers use less memory, especially next to a video on another monitor"],
+      Notes: ["Can't be installed yet while Smart App Control is on"],
+    },
+  },
+  {
     version: "0.3.1",
     isBeta: true,
     date: "2026-12-20",
