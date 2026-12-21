@@ -64,6 +64,11 @@ const questions = [
       "Spotify only shares the song's position with Windows when one setting is on. In Spotify, open Settings, find Display, and turn on Show desktop overlay when using media keys. Then quit Spotify completely and open it again. After that, you can drag the song bar, and the time shown matches Spotify exactly.",
   },
   {
+    question: "Why does the Music widget say No lyrics for this song?",
+    answer:
+      "Lyrics come from LRCLIB, a free library filled in by music fans, so not every song is there. Sometimes two different songs are saved under the same name and length, and Latara can't tell which one you're playing. Rather than show the wrong words, it shows nothing. When the right lyrics are added to LRCLIB, they show up in Latara too.",
+  },
+  {
     question: "How do I uninstall Latara?",
     answer:
       "Open Windows Settings, then Apps, then Installed apps. Find Latara and choose Uninstall. You'll be asked about your data: choose No to keep your collection and settings for next time, or Yes to delete them permanently. Your original files in other folders are not touched.",
