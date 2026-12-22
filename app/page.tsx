@@ -29,6 +29,11 @@ const features = [
       "Too bright? Too fast? Move a slider. Latara remembers the settings for each wallpaper.",
   },
   {
+    title: "Handy widgets on your desktop",
+    description:
+      "Clock, calendar, weather, music, notes, and a task list you can scroll and resize. Drag them wherever you like.",
+  },
+  {
     title: "A fresh view, automatically",
     description:
       "Let your wallpaper change on its own, from every 5 minutes to every hour.",
