@@ -25,6 +25,32 @@ export const mainFeatures = [
 
 export const releases: [Release, ...Release[]] = [
   {
+    version: "0.3.4",
+    isBeta: true,
+    date: null,
+    installerUrl: null,
+    installerSize: "5 MB",
+    sha256: "f9947cd7b299fde31acc3f298a767c07bccfc02840bcb9c3e2bedf65a2915915",
+    changes: {
+      New: [
+        "Scroll your task list, and drag the corner of the Tasks widget to make it bigger",
+        "Heavy videos get a badge in the gallery. Click Make it lighter for a copy that's easier on your PC",
+        "Turn on a widget from a monitor's tab and it shows up on that monitor",
+      ],
+      Improved: [
+        "Long tasks continue on the next line instead of getting cut off",
+        "Edit a task with the pencil icon or a double-click, so a stray click won't open it",
+        "Widgets keep their distance and no longer pile up on each other",
+        "Dragging widgets over a video wallpaper is smooth now",
+      ],
+      Fixed: [
+        "Widgets respond to clicks again on newer versions of Windows 11",
+        "A video's preview shows up right after you make it lighter",
+      ],
+      Notes: ["Can't be installed yet while Smart App Control is on"],
+    },
+  },
+  {
     version: "0.3.3",
     isBeta: true,
     date: "2026-12-21",
