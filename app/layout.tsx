@@ -33,7 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Script
           src="https://cloud.umami.is/script.js"
           data-website-id="16582a59-5037-4ca5-b28c-ce8f0f7ad652"
-          data-domains="latara-landing-web.vercel.app"
+          data-domains="latara.vercel.app,latara-landing-web.vercel.app"
         />
       </body>
     </html>
