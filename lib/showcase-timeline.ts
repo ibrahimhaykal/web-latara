@@ -16,11 +16,13 @@ export function buildShowcaseTimeline(screen: HTMLElement, onScene: (index: numb
   const one = (name: string) => all(name)[0];
   const [notch, cursor, drawer] = [one("notch"), one("cursor"), one("drawer")];
 
-  // Jam dan sapaannya mengikuti waktu pengunjung.
+  // Jam, tanggal, dan sapaannya mengikuti waktu pengunjung.
   const now = new Date();
   one("greeting").textContent = greetingNow(now.getHours());
   const clock = `${now.getHours()}`.padStart(2, "0") + ":" + `${now.getMinutes()}`.padStart(2, "0");
   for (const element of all("clock")) element.textContent = clock;
+  const part = (options: Intl.DateTimeFormatOptions) => now.toLocaleDateString("en-US", options);
+  one("date").textContent = `${part({ weekday: "short" })} ${now.getDate()} ${part({ month: "short" })}`;
 
   /** Titik di layar, dalam bagian dari lebar dan tingginya. */
   const at = (x: number, y: number) => ({ x: screen.clientWidth * x, y: screen.clientHeight * y });
@@ -56,12 +58,7 @@ export function buildShowcaseTimeline(screen: HTMLElement, onScene: (index: numb
   const hide = (name: string) =>
     timeline.to(one(name), { opacity: 0, filter: "blur(6px)", duration: BLINK, ease: "power2.in" });
 
-  // Wallpaper dan spektrumnya bergerak terus.
-  gsap.fromTo(
-    one("wallpaper"),
-    { scale: 1.04, xPercent: -1 },
-    { scale: 1.12, xPercent: 1.5, duration: 14, ease: "sine.inOut", yoyo: true, repeat: -1 },
-  );
+  // Spektrumnya bergerak terus.
   all("bar").forEach((bar, index) => {
     gsap.to(bar, {
       scaleY: () => gsap.utils.random(0.35, 1),

@@ -114,10 +114,10 @@ export default function HomePage() {
           the gallery. Your wallpaper keeps running.
         </p>
         <Image
-          src="/img/gallery-0.2.0.png"
-          alt="Latara gallery: monitors and preview on the left, wallpaper collection on the right"
-          width={1550}
-          height={950}
+          src="/img/gallery-0.5.0.png"
+          alt="Latara gallery: monitors and preview on the left, tabs and your wallpapers on the right"
+          width={1240}
+          height={760}
           sizes="(min-width: 1152px) 1112px, 100vw"
           className="tilt-up mt-8 h-auto w-full rounded-xl border border-line"
         />

@@ -47,7 +47,7 @@ export function TopBar() {
         <Icon name="sound" />
         <Icon name="wifi" />
         <Icon name="battery" />
-        <span>Wed 23 Dec</span>
+        <span data-show="date">Wed 23 Dec</span>
         <b data-show="clock">18:42</b>
       </span>
     </div>
@@ -113,65 +113,67 @@ const networks = ["Lakeside", "Studio", "Corner Cafe"];
 
 export function ControlCenter() {
   return (
-    <div className="show-drawer" data-show="drawer">
-      <div className="show-page" data-show="tiles">
-        <div className="show-tiles">
-          <span className="show-tile show-on" data-show="wifi-tile">
-            <Icon name="wifi" />
-            <span>
-              <b>Wi-Fi</b>
-              <small>On</small>
+    <div className="show-below-bar">
+      <div className="show-drawer" data-show="drawer">
+        <div className="show-page" data-show="tiles">
+          <div className="show-tiles">
+            <span className="show-tile show-on" data-show="wifi-tile">
+              <Icon name="wifi" />
+              <span>
+                <b>Wi-Fi</b>
+                <small>On</small>
+              </span>
             </span>
+            <span className="show-tile show-on">
+              <Icon name="bluetooth" />
+              <span>
+                <b>Bluetooth</b>
+                <small>On</small>
+              </span>
+            </span>
+            <span className="show-tile">
+              <Icon name="battery" />
+              <span>
+                <b>Battery</b>
+                <small>84%</small>
+              </span>
+            </span>
+            <span className="show-tile">
+              <Icon name="gear" />
+              <span>
+                <b>Settings</b>
+                <small>Windows</small>
+              </span>
+            </span>
+          </div>
+          <span className="show-tile show-slider">
+            <Icon name="sound" />
+            <i>
+              <i data-show="volume" />
+            </i>
           </span>
-          <span className="show-tile show-on">
-            <Icon name="bluetooth" />
-            <span>
-              <b>Bluetooth</b>
-              <small>On</small>
-            </span>
-          </span>
-          <span className="show-tile">
-            <Icon name="battery" />
-            <span>
-              <b>Battery</b>
-              <small>84%</small>
-            </span>
-          </span>
-          <span className="show-tile">
-            <Icon name="gear" />
-            <span>
-              <b>Settings</b>
-              <small>Windows</small>
-            </span>
+          <span className="show-tile show-slider">
+            <Icon name="sun" />
+            <i>
+              <i data-show="brightness" />
+            </i>
           </span>
         </div>
-        <span className="show-tile show-slider">
-          <Icon name="sound" />
-          <i>
-            <i data-show="volume" />
-          </i>
-        </span>
-        <span className="show-tile show-slider">
-          <Icon name="sun" />
-          <i>
-            <i data-show="brightness" />
-          </i>
-        </span>
-      </div>
-      <div className="show-page show-networks" data-show="networks">
-        <b className="show-title">
-          <Icon name="back" /> Wi-Fi
-        </b>
-        {networks.map((name) => (
-          <span key={name} className="show-tile" data-show="network">
-            <Icon name="wifi" />
-            <b>{name}</b>
-            <Icon name="lock" className="show-lock" />
-          </span>
-        ))}
-        <small className="show-joined" data-show="joined">
-          Connected
-        </small>
+        <div className="show-page show-networks" data-show="networks">
+          <b className="show-title">
+            <Icon name="back" /> Wi-Fi
+          </b>
+          {networks.map((name) => (
+            <span key={name} className="show-tile" data-show="network">
+              <Icon name="wifi" />
+              <b>{name}</b>
+              <Icon name="lock" className="show-lock" />
+            </span>
+          ))}
+          <small className="show-joined" data-show="joined">
+            Connected
+          </small>
+        </div>
       </div>
     </div>
   );

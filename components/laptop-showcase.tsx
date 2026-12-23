@@ -97,7 +97,6 @@ export function LaptopShowcase() {
               fill
               sizes="(min-width: 1152px) 960px, 100vw"
               className="object-cover"
-              data-show="wallpaper"
             />
             <TopBar />
             <ControlCenter />
