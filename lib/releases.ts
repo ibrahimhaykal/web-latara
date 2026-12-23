@@ -20,10 +20,43 @@ export const mainFeatures = [
   "Let your wallpaper move with your music, subtle or bold",
   "Adjust volume, speed, brightness, zoom, and position for each wallpaper",
   "Save favorites, search quickly, and change wallpapers automatically",
+  "See your music, lyrics, notifications, and a focus timer in the notch",
+  "Pull down Wi-Fi, Bluetooth, sound, and brightness from the top bar",
   "Pauses when you can't see it, so your PC stays light",
 ];
 
 export const releases: [Release, ...Release[]] = [
+  {
+    version: "0.5.0",
+    isBeta: true,
+    date: null,
+    installerUrl: null,
+    installerSize: "6 MB",
+    sha256: "a517694d7b521f49b763496bb352faffa282e8aead0436941dde1dcf2a6aefd6",
+    changes: {
+      New: [
+        "A notch at the top of your screen greets you and shows the time, your music, and live lyrics. Turn on Island in Settings to get it",
+        "Point at the notch for your weather, music, tasks, and more. Click Edit widgets to choose what it shows",
+        "Stay on track with a focus timer in the notch, with breaks built in",
+        "See Windows notifications in the notch. Slide one away or click the X to close it",
+        "A glass top bar with a pull-down control center for Wi-Fi, Bluetooth, battery, sound, and brightness",
+        "Hold a control to see more: join a Wi-Fi network, pick your speakers, set the volume of each app, or change the power mode",
+        "Save your wallpaper and widgets as a preset, like Work or Chill, and switch in one click",
+        "Press Ctrl + Alt + I to show or hide the notch",
+      ],
+      Improved: [
+        "Uses less memory, and lets go of most of it while a window covers your wallpaper",
+        "The gallery has tabs for wallpapers, widgets, presets, and settings, so everything is easier to find",
+        "Dragging widgets feels smoother",
+      ],
+      Notes: [
+        "The notch, top bar, and notifications are off until you turn them on",
+        "Notifications stay on your PC and are never saved. Your Wi-Fi password goes straight to Windows",
+        "To see nearby Wi-Fi networks, Windows needs location to be on",
+        "Can't be installed yet while Smart App Control is on",
+      ],
+    },
+  },
   {
     version: "0.3.4",
     isBeta: true,

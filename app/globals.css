@@ -233,3 +233,336 @@ body {
     transition-duration: 1ms !important;
   }
 }
+
+/* Laptop di halaman depan; gerakannya diatur lib/showcase-timeline.ts. */
+.laptop {
+  max-width: 60rem;
+  margin-inline: auto;
+}
+.laptop-lid {
+  margin-inline: 6%;
+  padding: 1.1%;
+  border-radius: clamp(10px, 2vw, 22px) clamp(10px, 2vw, 22px) 0 0;
+  background: #050506;
+  box-shadow:
+    0 0 0 1px #3a3a42,
+    0 40px 120px -30px rgb(216 192 138 / 0.22);
+}
+.laptop-base {
+  height: clamp(9px, 1.7vw, 18px);
+  border-radius: 2px 2px 40% 40% / 2px 2px 100% 100%;
+  background:
+    radial-gradient(ellipse at top, #0b0b0d 0 60%, transparent 62%) top / 15% 45% no-repeat,
+    linear-gradient(#4a4a53, #1c1c21);
+}
+.laptop-screen {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: clamp(4px, 0.9vw, 10px);
+  color: #f3f1ec;
+  user-select: none;
+}
+/* Semua ukurannya mengikuti lebar layar; di HP dibesarkan supaya tulisannya terbaca. */
+.laptop-screen > * {
+  font-size: 1.2cqw;
+}
+@media (max-width: 640px) {
+  .laptop-screen > * {
+    font-size: 1.75cqw;
+  }
+}
+.laptop-screen b,
+.laptop-screen small,
+.laptop-screen span {
+  font-size: 1em;
+}
+.laptop-screen small {
+  opacity: 0.62;
+}
+.show-icon {
+  flex: none;
+  width: 1.7em;
+  height: 1.7em;
+}
+.show-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 2.7em;
+  padding-inline: 1.4em;
+  background: rgb(10 10 14 / 0.42);
+  backdrop-filter: blur(14px);
+}
+.show-bar > *,
+.show-status > * {
+  font-size: 1.15em;
+}
+.show-status {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  font-size: 1em !important;
+}
+.show-status .show-icon {
+  font-size: 0.95em;
+}
+.show-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 11em;
+  height: 2.7em;
+  overflow: hidden;
+  border-radius: 0 0 1.1em 1.1em;
+  background: #000;
+  transform: translateX(-50%);
+  will-change: width, height;
+}
+.show-layer {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  translate: -50% 0;
+  opacity: 0;
+  white-space: nowrap;
+}
+.show-hello {
+  height: 6em;
+  font-family: var(--font-borel), cursive;
+}
+.show-hello span {
+  padding: 1em 0.3em 0;
+  font-size: 2.6em !important;
+  line-height: 1;
+}
+.show-music {
+  gap: 1.1em;
+  height: 3.6em;
+}
+.show-art {
+  flex: none;
+  width: 2.5em;
+  height: 2.5em;
+  border-radius: 0.6em;
+  background:
+    radial-gradient(circle at 70% 30%, #ffd9a0 0 18%, transparent 19%),
+    linear-gradient(160deg, #e2795b, #6b4a8f 55%, #22335e);
+}
+.show-art-big {
+  width: 4.4em;
+  height: 4.4em;
+  border-radius: 1em;
+}
+.show-lines {
+  display: grid;
+  height: 2.4em;
+  line-height: 2.4em;
+}
+.show-music:has(.show-lines) {
+  clip-path: inset(0.6em 0);
+}
+.show-lines b {
+  height: 2.4em;
+}
+.show-lines b,
+.show-notice > span {
+  font-size: 1.25em !important;
+}
+.show-lines b {
+  height: 1.92em;
+  line-height: 1.92em;
+}
+.show-bars {
+  display: flex;
+  align-items: center;
+  gap: 0.28em;
+  height: 2em;
+}
+.show-bars i {
+  width: 0.32em;
+  height: 100%;
+  border-radius: 1em;
+  background: currentColor;
+  transform: scaleY(0.2);
+}
+.show-notice {
+  gap: 1.2em;
+  height: 7em;
+}
+.show-notice > span,
+.show-song,
+.show-row > span:first-child {
+  display: grid;
+  line-height: 1.35;
+}
+.show-app {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 4em;
+  height: 4em;
+  border-radius: 1.1em;
+  background: linear-gradient(#6fb58f, #2f7a58);
+  font-weight: 600;
+  font-style: normal;
+}
+.show-panel {
+  display: block;
+  width: 33em;
+  padding-top: 2em;
+  font-size: 1em;
+}
+.show-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2em;
+  padding-block: 1em;
+}
+.show-rule {
+  border-top: 1px solid rgb(255 255 255 / 0.13);
+}
+.show-row small,
+.show-row b,
+.show-tasks span {
+  font-size: 1.2em;
+}
+.show-time {
+  font-size: 4em !important;
+  line-height: 1 !important;
+  letter-spacing: -0.03em;
+}
+.show-weather {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: 2.1em !important;
+}
+.show-big {
+  font-size: 2.1em !important;
+  font-variant-numeric: tabular-nums;
+}
+.show-song {
+  flex: 1;
+}
+.show-play {
+  width: 2.2em;
+  height: 2.2em;
+  background: currentColor;
+  clip-path: polygon(20% 8%, 90% 50%, 90% 50%, 20% 92%);
+}
+.show-play[data-playing="true"] {
+  clip-path: polygon(15% 8%, 40% 8%, 40% 92%, 60% 92%, 60% 8%, 85% 8%, 85% 95%, 15% 95%);
+}
+.show-tasks {
+  display: grid;
+  gap: 0.7em;
+  padding-top: 1.1em;
+}
+.show-tasks span::before {
+  content: "";
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-right: 0.8em;
+  border: 1.5px solid rgb(255 255 255 / 0.5);
+  border-radius: 50%;
+  vertical-align: -0.1em;
+}
+.show-drawer {
+  position: absolute;
+  top: 2.7em;
+  right: 1em;
+  width: 31em;
+  height: 27em;
+  overflow: hidden;
+  border-radius: 0 0 2.4em 2.4em;
+  background: rgb(16 16 22 / 0.62);
+  backdrop-filter: blur(22px) saturate(1.4);
+  visibility: hidden;
+}
+.show-page {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: start;
+  gap: 0.8em;
+  padding: 1.4em;
+}
+.show-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8em;
+}
+.show-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  min-height: 5.4em;
+  padding-inline: 1.2em;
+  border-radius: 1.4em;
+  background: rgb(255 255 255 / 0.09);
+}
+.show-tile > span {
+  display: grid;
+  line-height: 1.35;
+}
+.show-tile b {
+  font-size: 1.25em;
+}
+.show-on {
+  background: rgb(255 255 255 / 0.27);
+}
+.show-slider > i {
+  flex: 1;
+  height: 0.6em;
+  overflow: hidden;
+  border-radius: 1em;
+  background: rgb(255 255 255 / 0.16);
+}
+.show-slider > i > i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #fff;
+  transform-origin: left;
+}
+.show-networks {
+  opacity: 0;
+}
+.show-networks .show-tile {
+  min-height: 4.8em;
+}
+.show-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  height: 2.2em;
+  font-size: 1.4em !important;
+}
+.show-lock {
+  margin-left: auto;
+  opacity: 0.55;
+}
+.show-joined {
+  position: absolute;
+  top: 7em;
+  right: 2.6em;
+  opacity: 0;
+}
+.show-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2.8em;
+  height: 2.8em;
+  opacity: 0;
+  filter: drop-shadow(0 0.2em 0.4em rgb(0 0 0 / 0.5));
+}

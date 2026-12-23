@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { primaryButton, secondaryButton } from "@/components/site-frame";
+import { LaptopShowcase } from "@/components/laptop-showcase";
 import { SectionTitle } from "@/components/section-title";
 import { WallpaperDemo } from "@/components/wallpaper-demo";
 import { latestRelease, versionLabel } from "@/lib/releases";
@@ -34,6 +35,16 @@ const features = [
       "Clock, calendar, weather, music, notes, and a task list you can scroll and resize. Drag them wherever you like.",
   },
   {
+    title: "One click for work, one for winding down",
+    description:
+      "Save your wallpaper and widgets as a preset, then switch your whole desktop in a click.",
+  },
+  {
+    title: "Choose what the notch shows",
+    description:
+      "Weather, apps, timer, music, tasks. Turn on what you use and hide the rest with Edit widgets.",
+  },
+  {
     title: "A fresh view, automatically",
     description:
       "Let your wallpaper change on its own, from every 5 minutes to every hour.",
@@ -41,9 +52,9 @@ const features = [
 ];
 
 const measurements = [
-  { value: "100–140 MB", label: "RAM used while a 1080p video plays on two monitors" },
-  { value: "< 1%", label: "CPU used while that video plays" },
-  { value: "< 10 MB", label: "RAM used once the wallpaper has been covered for over a minute" },
+  { value: "≈ 110 MB", label: "RAM used while a 1440p video plays, with the notch and top bar on" },
+  { value: "< 40 MB", label: "RAM used with a photo as your wallpaper, notch and top bar included" },
+  { value: "< 20 MB", label: "RAM used once another window has covered your video wallpaper" },
 ];
 
 export default function HomePage() {
@@ -71,6 +82,15 @@ export default function HomePage() {
       </section>
 
       <WallpaperDemo />
+
+      <section className="pt-24 sm:pt-32">
+        <SectionTitle>New: a notch that keeps you company</SectionTitle>
+        <p className="reveal mt-4 max-w-[60ch] text-lg text-muted">
+          It sits quietly at the top of your screen with your music, notifications, and a focus timer.
+          Add the top bar and your Wi-Fi, sound, and brightness are one pull away.
+        </p>
+        <LaptopShowcase />
+      </section>
 
       <section id="features" className="pt-24 sm:pt-32">
         <SectionTitle>Your desktop, your way</SectionTitle>
@@ -131,8 +151,9 @@ export default function HomePage() {
       <section className="reveal my-24 rounded-2xl border border-line bg-panel p-8 sm:my-32 sm:p-14">
         <SectionTitle>What's on your PC stays on your PC</SectionTitle>
         <p className="reveal mt-4 max-w-[62ch] text-lg leading-relaxed text-muted">
-          No account needed. Latara only goes online to check for a new version, at most once a day, and
-          you can turn that off in Settings. To move with your music, it reads the sound going to your
+          No account needed. Latara only goes online to check for a new version, get the weather, and find
+          lyrics, and you can turn each of those off. Notifications in the notch and your Wi-Fi password
+          are never saved by Latara. To move with your music, it reads the sound going to your
           speakers, not your microphone. That sound is never saved or sent anywhere.
         </p>
         <Link href="/download" className={`${primaryButton} mt-8`}>
