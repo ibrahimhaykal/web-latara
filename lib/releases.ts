@@ -32,11 +32,11 @@ export const releases: [Release, ...Release[]] = [
     date: null,
     installerUrl: null,
     installerSize: "6 MB",
-    sha256: "a517694d7b521f49b763496bb352faffa282e8aead0436941dde1dcf2a6aefd6",
+    sha256: "abb5a6f7101292435ba43b48ecf0f42d1d3d75da6557cddc351ab248a3842269",
     changes: {
       New: [
         "A notch at the top of your screen greets you and shows the time, your music, and live lyrics. Turn on Island in Settings to get it",
-        "Point at the notch for your weather, music, tasks, and more. Click Edit widgets to choose what it shows",
+        "Point at the notch for your weather, music, tasks, and more. Click Edit widgets to choose what it shows or remove an app",
         "Stay on track with a focus timer in the notch, with breaks built in",
         "See Windows notifications in the notch. Slide one away or click the X to close it",
         "A glass top bar with a pull-down control center for Wi-Fi, Bluetooth, battery, sound, and brightness",
