@@ -27,6 +27,29 @@ export const mainFeatures = [
 
 export const releases: [Release, ...Release[]] = [
   {
+    version: "0.5.1",
+    isBeta: true,
+    date: "2026-12-24",
+    installerUrl:
+      "https://github.com/ibrahimhaykal/web-latara/releases/download/v0.5.1/Latara-0.5.1.msi",
+    installerSize: "6 MB",
+    sha256: "d85225ecc38b5dce7eb23a6ca3c9ad9f5ef1c31f336e84e460a5bc2393cd7e77",
+    changes: {
+      Improved: [
+        "Point at an app in the notch and click the X to remove it. No need to open Edit widgets first",
+        "The notch says good night after 9 PM",
+      ],
+      Fixed: [
+        "The battery icon no longer looks empty while charging between 85% and 94%",
+        "Clicking a notification from Firefox and some other apps opens the app again",
+      ],
+      Notes: [
+        "Already on 0.5.0? Open Latara and click Update now",
+        "Can't be installed yet while Smart App Control is on",
+      ],
+    },
+  },
+  {
     version: "0.5.0",
     isBeta: true,
     date: "2026-12-23",
