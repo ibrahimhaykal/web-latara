@@ -24,6 +24,14 @@ const guides = [
     ],
   },
   {
+    title: "Turn on the Dock and Start menu",
+    steps: [
+      "Click Settings in the gallery, then turn on Dock.",
+      "Want only the Dock? Check Hide the Windows taskbar. The Windows key now opens Latara's Start menu.",
+      "Right-click an app in the Dock to pin or close it.",
+    ],
+  },
+  {
     title: "Change wallpapers automatically",
     steps: [
       "Click Settings in the top right.",
@@ -52,6 +60,11 @@ const questions = [
     question: "Why does my wallpaper stop by itself?",
     answer:
       "That's on purpose, to save battery. Latara pauses when another app covers the wallpaper or the screen is locked, then resumes when you can see your desktop.",
+  },
+  {
+    question: "How do I get the Windows taskbar back?",
+    answer:
+      "Open Settings in the gallery and uncheck Hide the Windows taskbar. It also comes back when you quit Latara. Nothing in Windows is changed for good.",
   },
   {
     question: "Why won't my video work?",

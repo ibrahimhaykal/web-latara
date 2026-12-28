@@ -22,10 +22,40 @@ export const mainFeatures = [
   "Save favorites, search quickly, and change wallpapers automatically",
   "See your music, lyrics, notifications, and a focus timer in the notch",
   "Pull down Wi-Fi, Bluetooth, sound, and brightness from the top bar",
+  "Open your apps from a glass Dock and a Start menu you can search",
   "Pauses when you can't see it, so your PC stays light",
 ];
 
 export const releases: [Release, ...Release[]] = [
+  {
+    version: "0.6.0",
+    isBeta: true,
+    date: "2026-12-28",
+    installerUrl:
+      "https://github.com/ibrahimhaykal/web-latara/releases/download/v0.6.0/Latara-0.6.0.msi",
+    installerSize: "6 MB",
+    sha256: "586c6db85f2261f2398d31c7b24469e9def5e0016300eb23a9e662cf7bb7277a",
+    changes: {
+      New: [
+        "A glass Dock for your pinned and open apps. It moves aside for windows and comes back when you touch the bottom edge",
+        "A Start menu you can search. Open it from the Dock, the top bar, or with the Windows key while the taskbar is hidden",
+        "Hide the Windows taskbar while Latara runs. It comes back when you quit",
+        "See your open apps in the top bar, and find your tray icons in the Dock",
+        "Right-click a widget to change its settings, make it light or dark, or hide it",
+        "Click a widget to use it: 12 or 24-hour clock, the whole month, °C or °F, and your city",
+      ],
+      Improved: [
+        "Widgets have a cleaner look, with softer glass and a light style for daytime",
+        "Uses less memory when your wallpaper is a photo without widgets",
+        "The search icon in the top bar opens a search for your apps, right at the top",
+      ],
+      Notes: [
+        "The Dock is off until you turn it on in Settings",
+        "Already on an older version? Open Latara and click Update now",
+        "Can't be installed yet while Smart App Control is on",
+      ],
+    },
+  },
   {
     version: "0.5.1",
     isBeta: true,

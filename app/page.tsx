@@ -32,7 +32,7 @@ const features = [
   {
     title: "Handy widgets on your desktop",
     description:
-      "Clock, calendar, weather, music, notes, and a task list you can scroll and resize. Drag them wherever you like.",
+      "Clock, calendar, weather, music, notes, and tasks. Drag them wherever you like, click to use them, or right-click to change how they look.",
   },
   {
     title: "One click for work, one for winding down",
@@ -84,7 +84,24 @@ export default function HomePage() {
       <WallpaperDemo />
 
       <section className="pt-24 sm:pt-32">
-        <SectionTitle>New: a notch that keeps you company</SectionTitle>
+        <SectionTitle>New: a Dock and a Start menu to match</SectionTitle>
+        <p className="reveal mt-4 max-w-[60ch] text-lg text-muted">
+          Your pinned and open apps sit in a glass Dock at the bottom of your screen. Open the Start
+          menu, type a few letters, and there&apos;s your app. Hide the Windows taskbar and the Windows key
+          opens it too.
+        </p>
+        <Image
+          src="/img/desktop-0.6.0.jpg"
+          alt="A desktop with Latara: widgets and the top bar above, the Start menu open over the Dock"
+          width={1920}
+          height={1080}
+          sizes="(min-width: 1152px) 1112px, 100vw"
+          className="tilt-up mt-8 h-auto w-full rounded-xl border border-line"
+        />
+      </section>
+
+      <section className="pt-24 sm:pt-32">
+        <SectionTitle>A notch that keeps you company</SectionTitle>
         <p className="reveal mt-4 max-w-[60ch] text-lg text-muted">
           It sits quietly at the top of your screen with your music, notifications, and a focus timer.
           Add the top bar and your Wi-Fi, sound, and brightness are one pull away.
