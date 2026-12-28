@@ -34,7 +34,7 @@ export const releases: [Release, ...Release[]] = [
     installerUrl:
       "https://github.com/ibrahimhaykal/web-latara/releases/download/v0.6.0/Latara-0.6.0.msi",
     installerSize: "6 MB",
-    sha256: "f7f386f77a206265f1ba16e844f3dd00ad9704d73a0c0fc4544712d870b6d0e9",
+    sha256: "d57c772f101380e59226970d4e083ac76791e7774e000e66b4f320a0f6e29795",
     changes: {
       New: [
         "A glass Dock for your pinned and open apps. It moves aside for windows and comes back when you touch the bottom edge",
@@ -48,6 +48,7 @@ export const releases: [Release, ...Release[]] = [
         "Widgets have a cleaner look, with softer glass and a light style for daytime",
         "Uses much less memory when your wallpaper is a photo, even with widgets on it",
         "The search icon in the top bar opens a search for your apps, right at the top",
+        "A widget you turn on finds a free spot instead of covering another one",
       ],
       Notes: [
         "The Dock is off until you turn it on in Settings",
