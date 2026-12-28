@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { primaryButton, secondaryButton } from "@/components/site-frame";
 import { LaptopShowcase } from "@/components/laptop-showcase";
+import { NotchFeatures } from "@/components/notch-features";
 import { SectionTitle } from "@/components/section-title";
 import { WallpaperDemo } from "@/components/wallpaper-demo";
 import { latestRelease, versionLabel } from "@/lib/releases";
@@ -103,11 +104,11 @@ export default function HomePage() {
       <section className="pt-24 sm:pt-32">
         <SectionTitle>A notch that keeps you company</SectionTitle>
         <p className="reveal mt-4 max-w-[60ch] text-lg text-muted">
-          It sits quietly at the top of your screen with your music, notifications, battery news,
-          and a focus timer.
-          Add the top bar and your Wi-Fi, sound, and brightness are one pull away.
+          Most of the time it&apos;s just a small clock at the top of your screen. When something is worth
+          knowing, it grows to show you. Point at it, and everything else opens up.
         </p>
         <LaptopShowcase />
+        <NotchFeatures />
       </section>
 
       <section id="features" className="pt-24 sm:pt-32">

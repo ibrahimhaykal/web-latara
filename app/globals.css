@@ -427,6 +427,21 @@ body {
 .show-battery > span {
   font-size: 1.3em;
 }
+.show-focus {
+  gap: 0.8em;
+  height: 3.8em;
+}
+.show-focus b {
+  width: 3.2em;
+  font-size: 1.7em;
+  font-variant-numeric: tabular-nums;
+}
+.show-ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  rotate: -90deg;
+}
 [data-show="low"] .show-icon {
   color: #ff8f86;
 }

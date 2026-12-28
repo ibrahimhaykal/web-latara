@@ -15,7 +15,8 @@ const scenes = [
   { id: "music", title: "Music and lyrics", text: "See what's playing and sing along, line by line." },
   { id: "notice", title: "Notifications", text: "They show up in the notch. Slide one away when you're done with it." },
   { id: "battery", title: "Battery news", text: "It tells you when you plug in, and speaks up before you run low." },
-  { id: "panel", title: "Everything in one place", text: "Point at the notch for quick settings, your timer, music, and tasks." },
+  { id: "focus", title: "Focus timer", text: "Work for 25 minutes, and it lets you know when it's time for a break." },
+  { id: "panel", title: "Everything in one place", text: "Point at the notch for quick controls, your timer, music, and tasks." },
   { id: "drawer", title: "Pull-down controls", text: "Pull down from the top right. Hold Wi-Fi to pick a network." },
 ] as const;
 

@@ -4,6 +4,10 @@ const SMOOTH = "expo.out";
 /** Bentuk notch-nya sedikit melewati ukuran akhirnya, lalu menetap. */
 const SPRING = "back.out(1.25)";
 const BLINK = 0.24;
+const FOCUS_SECONDS = 25 * 60;
+
+const timerText = (seconds: number) =>
+  `${Math.floor(seconds / 60)}:${`${seconds % 60}`.padStart(2, "0")}`;
 
 function greetingNow(hour: number) {
   if (hour >= 5 && hour < 12) return "Good morning";
@@ -38,7 +42,7 @@ export function buildShowcaseTimeline(screen: HTMLElement, onScene: (index: numb
   };
 
   gsap.set(cursor, { ...at(0.7, 0.8), opacity: 0 });
-  gsap.set(["hello", "music", "notice", "charging", "low", "panel"].map(one), { opacity: 0 });
+  gsap.set(["hello", "music", "notice", "charging", "low", "focus", "break", "panel"].map(one), { opacity: 0 });
   gsap.set(drawer, { yPercent: -105, visibility: "visible" });
   gsap.set(one("networks"), { opacity: 0, xPercent: 12 });
   gsap.set(one("joined"), { opacity: 0 });
@@ -124,6 +128,32 @@ export function buildShowcaseTimeline(screen: HTMLElement, onScene: (index: numb
   hide("low");
   rest();
 
+  startScene("focus");
+  morph(16, 3.8, 1.5, "focus");
+  show("focus");
+  // Dua puluh lima menit yang dipercepat.
+  const focus = { left: FOCUS_SECONDS };
+  timeline.fromTo(
+    focus,
+    { left: FOCUS_SECONDS },
+    {
+      left: 0,
+      duration: 2.4,
+      ease: "power2.in",
+      onUpdate: () => {
+        one("countdown").textContent = timerText(Math.ceil(focus.left));
+      },
+    },
+    ">0.4",
+  );
+  timeline.fromTo(one("ring"), { strokeDashoffset: 0 }, { strokeDashoffset: 1, duration: 2.4, ease: "power2.in" }, "<");
+  hide("focus");
+  morph(38, 6, 2.4);
+  show("break");
+  timeline.to({}, { duration: 1.5 });
+  hide("break");
+  rest();
+
   startScene("panel");
   timeline.to(cursor, { ...at(0.505, 0.03), duration: 0.7, ease: "power3.inOut" }, "panel+=0.2");
   morph(54, 29, 3, ">-0.05");
@@ -137,16 +167,15 @@ export function buildShowcaseTimeline(screen: HTMLElement, onScene: (index: numb
   timeline.to(cursor, { ...playCenter, duration: 0.8, ease: "power3.inOut" }, ">-0.1");
   timeline.to(cursor, { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 });
   timeline.set(play, { attr: { "data-playing": "true" } }, "<0.1");
-  const left = { seconds: 1500 };
+  const left = { seconds: FOCUS_SECONDS };
   timeline.to(
     left,
     {
-      seconds: 1497,
+      seconds: FOCUS_SECONDS - 3,
       duration: 3,
       ease: "none",
       onUpdate: () => {
-        const seconds = Math.ceil(left.seconds);
-        one("timer").textContent = `${Math.floor(seconds / 60)}:${`${seconds % 60}`.padStart(2, "0")}`;
+        one("timer").textContent = timerText(Math.ceil(left.seconds));
       },
     },
     "<",

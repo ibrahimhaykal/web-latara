@@ -157,6 +157,16 @@ export function Notch() {
       </div>
       <BatteryNews name="charging" text="Plugged in" level="84%" />
       <BatteryNews name="low" text="Low battery" level="20%" />
+      <div className="show-layer show-focus" data-show="focus">
+        <svg viewBox="0 0 24 24" className="show-icon show-ring">
+          <circle cx="12" cy="12" r="9" opacity="0.25" />
+          <circle cx="12" cy="12" r="9" pathLength={1} strokeDasharray="1" data-show="ring" />
+        </svg>
+        <b data-show="countdown">25:00</b>
+      </div>
+      <div className="show-layer show-hello" data-show="break">
+        <span>Time for a break</span>
+      </div>
       <Panel />
     </div>
   );
