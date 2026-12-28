@@ -14,7 +14,8 @@ const scenes = [
   { id: "hello", title: "A warm hello", text: "The notch greets you by name when you unlock your PC." },
   { id: "music", title: "Music and lyrics", text: "See what's playing and sing along, line by line." },
   { id: "notice", title: "Notifications", text: "They show up in the notch. Slide one away when you're done with it." },
-  { id: "panel", title: "Everything in one place", text: "Point at the notch for your timer, music, and tasks." },
+  { id: "battery", title: "Battery news", text: "It tells you when you plug in, and speaks up before you run low." },
+  { id: "panel", title: "Everything in one place", text: "Point at the notch for quick settings, your timer, music, and tasks." },
   { id: "drawer", title: "Pull-down controls", text: "Pull down from the top right. Hold Wi-Fi to pick a network." },
 ] as const;
 

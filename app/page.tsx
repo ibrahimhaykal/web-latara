@@ -103,7 +103,8 @@ export default function HomePage() {
       <section className="pt-24 sm:pt-32">
         <SectionTitle>A notch that keeps you company</SectionTitle>
         <p className="reveal mt-4 max-w-[60ch] text-lg text-muted">
-          It sits quietly at the top of your screen with your music, notifications, and a focus timer.
+          It sits quietly at the top of your screen with your music, notifications, battery news,
+          and a focus timer.
           Add the top bar and your Wi-Fi, sound, and brightness are one pull away.
         </p>
         <LaptopShowcase />

@@ -318,17 +318,21 @@ body {
   height: 2.7em;
   overflow: hidden;
   border-radius: 0 0 1.1em 1.1em;
-  background: #000;
+  /* Hitam di tepi layar, lalu kaca: yang pendek tetap hitam seperti di aplikasinya. */
+  background: linear-gradient(#000 2.4em, rgb(12 12 18 / 0.58) 7em);
+  backdrop-filter: blur(22px) saturate(1.4);
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.16);
   transform: translateX(-50%);
   will-change: width, height;
 }
+/* Lebih lebar dari notch-nya, supaya isinya tetap di tengah selama bentuknya berubah. */
 .show-layer {
   position: absolute;
   top: 0;
-  left: 50%;
+  inset-inline: -30em;
   display: flex;
   align-items: center;
-  translate: -50% 0;
+  justify-content: center;
   opacity: 0;
   white-space: nowrap;
 }
@@ -412,11 +416,60 @@ body {
   font-weight: 600;
   font-style: normal;
 }
+.show-battery {
+  gap: 0.7em;
+  height: 3.8em;
+}
+.show-battery b {
+  width: 13em;
+}
+.show-battery > b,
+.show-battery > span {
+  font-size: 1.3em;
+}
+[data-show="low"] .show-icon {
+  color: #ff8f86;
+}
 .show-panel {
-  display: block;
-  width: 33em;
+  display: grid;
+  grid-template-columns: repeat(2, 23.6em);
+  align-items: start;
+  gap: 2.8em;
   padding-top: 2em;
-  font-size: 1em;
+}
+.show-panel .show-bars {
+  justify-content: space-between;
+}
+.show-panel .show-app {
+  width: 2.8em;
+  height: 2.8em;
+  border-radius: 0.8em;
+}
+.show-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.7em;
+  padding-block: 0.4em 1.2em;
+}
+.show-buttons > span {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.35em;
+  height: 5em;
+  border-radius: 1.2em;
+  background: rgb(255 255 255 / 0.09);
+}
+.show-buttons > span:nth-child(n + 5) {
+  height: 3.4em;
+}
+.show-buttons > .show-on {
+  background: rgb(255 255 255 / 0.27);
+}
+.show-lyric {
+  display: block;
+  padding-block: 0.6em 0.9em;
+  font-size: 1.35em !important;
 }
 .show-row {
   display: flex;

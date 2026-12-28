@@ -9,6 +9,13 @@ const icons = {
   sun: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4",
   back: "M14.5 6l-6 6 6 6",
   lock: "M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9h-13z",
+  charging: "M3 8h15v8H3zM21 11v2M11.5 9.5l-3 3h4l-3 3",
+  low: "M3 8h15v8H3zM21 11v2M6 10.5v3",
+  camera: "M4 8h3.5l1.5-2.5h6L16.5 8H20v11H4zM12 10.2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
+  crop: "M7 3v14h14M3 7h14v14",
+  folder: "M3 6.5h6l2 2.5h10v10H3z",
+  previous: "M18 6v12l-8-6zM7 6v12",
+  next: "M6 6v12l8-6zM17 6v12",
   cloud: "M7 18a4 4 0 0 1-.4-8A6 6 0 0 1 18 11.5 3.3 3.3 0 0 1 17.5 18z",
 };
 
@@ -54,6 +61,76 @@ export function TopBar() {
   );
 }
 
+function BatteryNews({ name, text, level }: { name: "charging" | "low"; text: string; level: string }) {
+  return (
+    <div className="show-layer show-battery" data-show={name}>
+      <b>{text}</b>
+      <span>{level}</span>
+      <Icon name={name} />
+    </div>
+  );
+}
+
+function Panel() {
+  return (
+    <div className="show-layer show-panel" data-show="panel">
+      <div>
+        <div className="show-row">
+          <span>
+            <span className="show-time" data-show="clock">18:42</span>
+            <small data-show="long-date">Wednesday, 23 December</small>
+          </span>
+          <span className="show-weather">
+            <Icon name="cloud" /> 27°
+          </span>
+        </div>
+        <div className="show-buttons">
+          <span className="show-on"><Icon name="wifi" /><small>Wi-Fi</small></span>
+          <span><Icon name="bluetooth" /><small>Bluetooth</small></span>
+          <span className="show-on"><Icon name="sound" /><small>62%</small></span>
+          <span><Icon name="battery" /><small>84%</small></span>
+          <span><Icon name="camera" /></span>
+          <span><Icon name="crop" /></span>
+          <span><Icon name="folder" /></span>
+          <span><Icon name="gear" /></span>
+        </div>
+        <div className="show-row show-rule">
+          <span>
+            <b className="show-big" data-show="timer">25:00</b>
+            <small>Focus timer</small>
+          </span>
+          <span className="show-play" data-show="play" />
+        </div>
+      </div>
+      <div>
+        <div className="show-row">
+          <i className="show-art show-art-big" />
+          <span className="show-song">
+            <b>Paper Boats</b>
+            <small>Lowland Choir</small>
+          </span>
+          <Icon name="previous" />
+          <Icon name="next" />
+        </div>
+        <Bars count={16} />
+        <b className="show-lyric">We let the river hold our names</b>
+        <div className="show-row show-rule">
+          <i className="show-app">M</i>
+          <span className="show-song">
+            <b>Maya</b>
+            <small>Dinner at seven?</small>
+          </span>
+          <small>✕</small>
+        </div>
+        <div className="show-rule show-tasks">
+          <span>Send the invoice</span>
+          <span>Water the plants</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /** Satu bentuk hitam yang isinya berganti-ganti. */
 export function Notch() {
   return (
@@ -78,33 +155,9 @@ export function Notch() {
         </span>
         <small>✕</small>
       </div>
-      <div className="show-layer show-panel" data-show="panel">
-        <div className="show-row">
-          <span className="show-time" data-show="clock">18:42</span>
-          <span className="show-weather">
-            <Icon name="cloud" /> 27°
-          </span>
-        </div>
-        <div className="show-row show-rule">
-          <span>
-            <b className="show-big" data-show="timer">25:00</b>
-            <small>Focus, round 1 of 4</small>
-          </span>
-          <span className="show-play" data-show="play" />
-        </div>
-        <div className="show-row show-rule">
-          <i className="show-art show-art-big" />
-          <span className="show-song">
-            <b>Paper Boats</b>
-            <small>Lowland Choir</small>
-          </span>
-          <Bars count={9} />
-        </div>
-        <div className="show-rule show-tasks">
-          <span>Send the invoice</span>
-          <span>Water the plants</span>
-        </div>
-      </div>
+      <BatteryNews name="charging" text="Plugged in" level="84%" />
+      <BatteryNews name="low" text="Low battery" level="20%" />
+      <Panel />
     </div>
   );
 }

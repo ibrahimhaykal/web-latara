@@ -23,14 +23,22 @@ export function buildShowcaseTimeline(screen: HTMLElement, onScene: (index: numb
   for (const element of all("clock")) element.textContent = clock;
   const part = (options: Intl.DateTimeFormatOptions) => now.toLocaleDateString("en-US", options);
   one("date").textContent = `${part({ weekday: "short" })} ${now.getDate()} ${part({ month: "short" })}`;
+  one("long-date").textContent = `${part({ weekday: "long" })}, ${now.getDate()} ${part({ month: "long" })}`;
 
   /** Titik di layar, dalam bagian dari lebar dan tingginya. */
   const at = (x: number, y: number) => ({ x: screen.clientWidth * x, y: screen.clientHeight * y });
   const em = parseFloat(getComputedStyle(notch).fontSize);
   const fromRight = (right: number, top: number) => ({ x: screen.clientWidth - right * em, y: top * em });
 
+  const play = one("play");
+  const [screenArea, playArea] = [screen.getBoundingClientRect(), play.getBoundingClientRect()];
+  const playCenter = {
+    x: playArea.left - screenArea.left + playArea.width / 2,
+    y: playArea.top - screenArea.top + playArea.height / 2,
+  };
+
   gsap.set(cursor, { ...at(0.7, 0.8), opacity: 0 });
-  gsap.set([one("hello"), one("music"), one("notice"), one("panel")], { opacity: 0 });
+  gsap.set(["hello", "music", "notice", "charging", "low", "panel"].map(one), { opacity: 0 });
   gsap.set(drawer, { yPercent: -105, visibility: "visible" });
   gsap.set(one("networks"), { opacity: 0, xPercent: 12 });
   gsap.set(one("joined"), { opacity: 0 });
@@ -106,9 +114,19 @@ export function buildShowcaseTimeline(screen: HTMLElement, onScene: (index: numb
   timeline.set(one("notice"), { x: 0 });
   timeline.to(cursor, { ...at(0.6, 0.6), duration: 0.7, ease: "power2.inOut" }, "<0.1");
 
+  startScene("battery");
+  morph(28, 3.8, 1.5, "battery");
+  show("charging");
+  timeline.to({}, { duration: 1.4 });
+  hide("charging");
+  show("low", ">");
+  timeline.to({}, { duration: 1.4 });
+  hide("low");
+  rest();
+
   startScene("panel");
   timeline.to(cursor, { ...at(0.505, 0.03), duration: 0.7, ease: "power3.inOut" }, "panel+=0.2");
-  morph(38, 28, 3, ">-0.05");
+  morph(54, 29, 3, ">-0.05");
   show("panel");
   timeline.fromTo(
     [...one("panel").children],
@@ -116,9 +134,7 @@ export function buildShowcaseTimeline(screen: HTMLElement, onScene: (index: numb
     { y: 0, opacity: 1, stagger: 0.07, duration: 0.6 },
     "<",
   );
-  const play = one("play");
-  const playArea = { x: screen.clientWidth / 2 + 14.3 * em, y: 11.4 * em };
-  timeline.to(cursor, { ...playArea, duration: 0.8, ease: "power3.inOut" }, ">-0.1");
+  timeline.to(cursor, { ...playCenter, duration: 0.8, ease: "power3.inOut" }, ">-0.1");
   timeline.to(cursor, { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 });
   timeline.set(play, { attr: { "data-playing": "true" } }, "<0.1");
   const left = { seconds: 1500 };
