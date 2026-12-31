@@ -176,8 +176,8 @@ export default function HomePage() {
           opens it too.
         </p>
         <Image
-          src="/img/desktop-0.7.0.jpg"
-          alt="A desktop with Latara: widgets and the top bar above, the Start menu open over the Dock"
+          src="/img/desktop-0.8.0.jpg"
+          alt="A desktop with the live ocean at night: widgets and the top bar above, the Start menu open over the Dock"
           width={1920}
           height={1080}
           sizes="(min-width: 1152px) 1112px, 100vw"
@@ -217,7 +217,7 @@ export default function HomePage() {
           the gallery. Your wallpaper keeps running.
         </p>
         <Image
-          src="/img/gallery-0.5.0.png"
+          src="/img/gallery-0.8.0.png"
           alt="Latara gallery: monitors and preview on the left, tabs and your wallpapers on the right"
           width={1240}
           height={760}
