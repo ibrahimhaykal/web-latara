@@ -20,6 +20,7 @@ export const mainFeatures = [
   "Let your wallpaper move with your music, subtle or bold",
   "Adjust volume, speed, brightness, zoom, and position for each wallpaper",
   "Save favorites, search quickly, and change wallpapers automatically",
+  "Keep your clock, weather, tasks, notes, calendar, and copied text on your desktop",
   "See your music, lyrics, notifications, and a focus timer in the notch",
   "Pull down Wi-Fi, Bluetooth, sound, and brightness from the top bar",
   "Open your apps from a glass Dock and a Start menu you can search",
@@ -27,6 +28,37 @@ export const mainFeatures = [
 ];
 
 export const releases: [Release, ...Release[]] = [
+  {
+    version: "0.7.0",
+    isBeta: true,
+    date: "2026-12-31",
+    installerUrl:
+      "https://github.com/ibrahimhaykal/web-latara/releases/download/v0.7.0/Latara-0.7.0.msi",
+    installerSize: "6 MB",
+    sha256: "6fb9142d671cc5359a9fbca7b22f43a479825e7396e71f02d81dc5d02ccc636d",
+    changes: {
+      New: [
+        "Every widget has a new look, with bolder type and its own color",
+        "Clipboard widget: the last things you copied, one click away. Nothing is saved, and copies from password managers are skipped",
+        "Agenda widget: paste your calendar's iCal link to see your next events and how soon they start. The link is encrypted on your PC",
+        "Show the top bar and Dock on every monitor, or just the one you pick in Settings. Move the notch to another screen with one click",
+        "Drag the corner of the Notes widget to make it bigger or smaller",
+      ],
+      Improved: [
+        "Widgets turn light or dark to match your wallpaper picture",
+        "Lyrics show up for more songs",
+      ],
+      Fixed: [
+        "WhatsApp, Photos, and other Store apps show their icons in the top bar and Dock",
+        "Copy and paste work in the gallery",
+        "Windows leaves room for the top bar after you turn it off and on again",
+      ],
+      Notes: [
+        "Already on an older version? Open Latara and click Update now",
+        "Can't be installed yet while Smart App Control is on",
+      ],
+    },
+  },
   {
     version: "0.6.0",
     isBeta: true,

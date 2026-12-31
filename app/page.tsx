@@ -33,7 +33,7 @@ const features = [
   {
     title: "Handy widgets on your desktop",
     description:
-      "Clock, calendar, weather, music, notes, and tasks. Drag them wherever you like, click to use them, or right-click to change how they look.",
+      "Clock, calendar, weather, music, notes, tasks, clipboard, and agenda. Drag them wherever you like, click to use them, or right-click to change how they look.",
   },
   {
     title: "One click for work, one for winding down",
@@ -49,6 +49,17 @@ const features = [
     title: "A fresh view, automatically",
     description:
       "Let your wallpaper change on its own, from every 5 minutes to every hour.",
+  },
+];
+
+const widgetPictures = [
+  {
+    src: "/img/widgets-night.jpg",
+    alt: "Dark widgets on a night wallpaper: clock, calendar, weather, agenda, clipboard, notes, music, and tasks",
+  },
+  {
+    src: "/img/widgets-day.jpg",
+    alt: "The same widgets in their light style on a morning wallpaper",
   },
 ];
 
@@ -85,14 +96,36 @@ export default function HomePage() {
       <WallpaperDemo />
 
       <section className="pt-24 sm:pt-32">
-        <SectionTitle>New: a Dock and a Start menu to match</SectionTitle>
+        <SectionTitle>New: widgets you&apos;ll want to look at</SectionTitle>
+        <p className="reveal mt-4 max-w-[60ch] text-lg text-muted">
+          Every widget has a fresh look, light or dark to match your wallpaper. Two are brand new:
+          Clipboard keeps the last things you copied one click away, and Agenda shows what&apos;s next on
+          your calendar.
+        </p>
+        <div className="mt-8 grid gap-6 lg:grid-cols-2">
+          {widgetPictures.map(({ src, alt }) => (
+            <Image
+              key={src}
+              src={src}
+              alt={alt}
+              width={1260}
+              height={850}
+              sizes="(min-width: 1024px) 544px, 100vw"
+              className="tilt-up h-auto w-full rounded-xl border border-line"
+            />
+          ))}
+        </div>
+      </section>
+
+      <section className="pt-24 sm:pt-32">
+        <SectionTitle>A Dock and a Start menu to match</SectionTitle>
         <p className="reveal mt-4 max-w-[60ch] text-lg text-muted">
           Your pinned and open apps sit in a glass Dock at the bottom of your screen. Open the Start
           menu, type a few letters, and there&apos;s your app. Hide the Windows taskbar and the Windows key
           opens it too.
         </p>
         <Image
-          src="/img/desktop-0.6.0.jpg"
+          src="/img/desktop-0.7.0.jpg"
           alt="A desktop with Latara: widgets and the top bar above, the Start menu open over the Dock"
           width={1920}
           height={1080}
@@ -170,8 +203,9 @@ export default function HomePage() {
       <section className="reveal my-24 rounded-2xl border border-line bg-panel p-8 sm:my-32 sm:p-14">
         <SectionTitle>What's on your PC stays on your PC</SectionTitle>
         <p className="reveal mt-4 max-w-[62ch] text-lg leading-relaxed text-muted">
-          No account needed. Latara only goes online to check for a new version, get the weather, and find
-          lyrics, and you can turn each of those off. Notifications in the notch and your Wi-Fi password
+          No account needed. Latara only goes online to check for a new version, get the weather, find
+          lyrics, and read a calendar you connect, and you can turn each of those off. Text you copy
+          stays in memory and is never saved. Notifications in the notch and your Wi-Fi password
           are never saved by Latara. To move with your music, it reads the sound going to your
           speakers, not your microphone. That sound is never saved or sent anywhere.
         </p>
