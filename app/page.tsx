@@ -17,8 +17,13 @@ const features = [
     description: "Play a song and your wallpaper pulses along. Keep it subtle or turn it all the way up.",
   },
   {
-    title: "Add rain or snow",
-    description: "Even a plain photo feels alive. The picture can follow your mouse, too.",
+    title: "Bring your photos to life",
+    description:
+      "Brush over the water and it ripples. Brush over the clouds and they drift. Let the photo follow your mouse and it gains real depth.",
+  },
+  {
+    title: "Set the mood",
+    description: "Add rain, snow, fog, falling leaves, or fireflies to any wallpaper.",
   },
   {
     title: "A different look for every monitor",
@@ -52,6 +57,29 @@ const features = [
   },
 ];
 
+const oceanPictures = [
+  {
+    src: "/img/ocean-sunset.jpg",
+    caption: "Sunset",
+    alt: "The ocean at sunset, with orange clouds and light on the waves",
+  },
+  {
+    src: "/img/ocean-day.jpg",
+    caption: "Midday",
+    alt: "The ocean at midday, blue water under a bright sky",
+  },
+  {
+    src: "/img/ocean-storm.jpg",
+    caption: "Bad weather",
+    alt: "The ocean in bad weather, with a gray sky and higher waves",
+  },
+  {
+    src: "/img/ocean-night.jpg",
+    caption: "Night",
+    alt: "The ocean at night, with stars and moonlight on the water",
+  },
+];
+
 const widgetPictures = [
   {
     src: "/img/widgets-night.jpg",
@@ -64,9 +92,9 @@ const widgetPictures = [
 ];
 
 const measurements = [
-  { value: "≈ 110 MB", label: "RAM used while a 1440p video plays, with the notch and top bar on" },
-  { value: "< 40 MB", label: "RAM used with a photo as your wallpaper, notch and top bar included" },
-  { value: "< 20 MB", label: "RAM used once another window has covered your video wallpaper" },
+  { value: "≈ 145 MB", label: "RAM used while a 1080p video plays on two screens, with the notch and top bar on" },
+  { value: "< 45 MB", label: "RAM used with a photo on two screens, notch and top bar included" },
+  { value: "≈ 30 MB", label: "RAM used once other windows have covered your video wallpaper" },
 ];
 
 export default function HomePage() {
@@ -77,8 +105,8 @@ export default function HomePage() {
           More <em className="text-gold">life</em>. Less overhead.
         </h1>
         <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-muted">
-          Turn your favorite videos, GIFs, and photos into live wallpapers. Add rain or snow, or let them
-          move with the music you play.
+          Turn your favorite videos, GIFs, and photos into live wallpapers, or watch an ocean that
+          follows your clock and weather. Add rain or snow, or let them move with the music you play.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/download" className={primaryButton}>
@@ -96,11 +124,34 @@ export default function HomePage() {
       <WallpaperDemo />
 
       <section className="pt-24 sm:pt-32">
-        <SectionTitle>New: widgets you&apos;ll want to look at</SectionTitle>
+        <SectionTitle>New: an ocean that lives by your clock</SectionTitle>
         <p className="reveal mt-4 max-w-[60ch] text-lg text-muted">
-          Every widget has a fresh look, light or dark to match your wallpaper. Two are brand new:
-          Clipboard keeps the last things you copied one click away, and Agenda shows what&apos;s next on
-          your calendar.
+          Sunrise at sunrise, moonlight at night. Set your city and it follows your weather too: when
+          it rains outside, it rains on the water. It isn&apos;t a video on a loop. Latara draws every
+          wave as you watch.
+        </p>
+        <div className="mt-8 grid gap-6 sm:grid-cols-2">
+          {oceanPictures.map(({ src, caption, alt }) => (
+            <figure key={src} className="tilt-up">
+              <Image
+                src={src}
+                alt={alt}
+                width={1440}
+                height={810}
+                sizes="(min-width: 1152px) 544px, (min-width: 640px) 50vw, 100vw"
+                className="h-auto w-full rounded-xl border border-line"
+              />
+              <figcaption className="mt-2 text-sm text-muted">{caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="pt-24 sm:pt-32">
+        <SectionTitle>Widgets you&apos;ll want to look at</SectionTitle>
+        <p className="reveal mt-4 max-w-[60ch] text-lg text-muted">
+          Every widget turns light or dark to match your wallpaper. Clipboard keeps the last things you
+          copied one click away, and Agenda shows what&apos;s next on your calendar.
         </p>
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
           {widgetPictures.map(({ src, alt }) => (

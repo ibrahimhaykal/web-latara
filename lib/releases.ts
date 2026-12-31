@@ -16,7 +16,9 @@ export type Release = {
 /** Fitur utama yang ditampilkan di halaman Download. */
 export const mainFeatures = [
   "Use videos, GIFs, or photos, with a different one on each monitor",
-  "Add rain, snow, or motion that follows your mouse",
+  "Watch an ocean that follows your clock and the weather outside",
+  "Make water ripple and clouds drift in your own photos",
+  "Add rain, snow, fog, leaves, or fireflies, and depth that follows your mouse",
   "Let your wallpaper move with your music, subtle or bold",
   "Adjust volume, speed, brightness, zoom, and position for each wallpaper",
   "Save favorites, search quickly, and change wallpapers automatically",
@@ -28,6 +30,32 @@ export const mainFeatures = [
 ];
 
 export const releases: [Release, ...Release[]] = [
+  {
+    version: "0.8.0",
+    isBeta: true,
+    date: "2027-01-01",
+    installerUrl:
+      "https://github.com/ibrahimhaykal/web-latara/releases/download/v0.8.0/Latara-0.8.0.msi",
+    installerSize: "6 MB",
+    sha256: "44ec39723b0fd618edf79b55868975e344c18c1bf535812b9abe3b233417e293",
+    changes: {
+      New: [
+        "Ocean: a live scene that follows your clock, from sunrise to moonlight. Set your city in the Weather widget and it follows your weather too",
+        "Bring your photos to life: brush over the water to make it ripple, and over the clouds to make them drift",
+        "Photos get real depth when they follow your mouse. Brush over what's closest to you and it moves more than the rest",
+        "Three new effects: fog, falling leaves, and fireflies",
+      ],
+      Improved: ["Photos that move with your music use less power on battery"],
+      Fixed: [
+        "Rain and snow keep falling on photos instead of freezing",
+        "Photos from your phone or camera are no longer shown sideways",
+      ],
+      Notes: [
+        "Already on an older version? Open Latara and click Update now",
+        "Can't be installed yet while Smart App Control is on",
+      ],
+    },
+  },
   {
     version: "0.7.0",
     isBeta: true,

@@ -19,8 +19,32 @@ const guides = [
     title: "Turn on effects and music reaction",
     steps: [
       "Click the wallpaper, then click Adjust.",
-      "Want rain or snow? Choose it under Effect.",
+      "Want rain, snow, fog, leaves, or fireflies? Choose one under Effect.",
       "Want it to follow your music? Choose Pulse or Spectrum under Music reaction, then set how strong it feels with Reaction strength.",
+    ],
+  },
+  {
+    title: "Make water and clouds move in your photo",
+    steps: [
+      "Click your photo, then click Adjust.",
+      "Next to Water & clouds, check Move.",
+      "Brush over the water, then switch to Clouds and brush over the sky. Went too far? Check Erase.",
+      "Click Done. To change it later, click Paint.",
+    ],
+  },
+  {
+    title: "Give your photo depth",
+    steps: [
+      "Click your photo, then click Adjust.",
+      "Under Motion, check Follow the mouse, then click Make it 3D.",
+      "Brush over what's closest to you, a little past its edges, then click Done.",
+    ],
+  },
+  {
+    title: "Use the live ocean",
+    steps: [
+      "Click Ocean in your collection, then click Apply. It follows your PC's clock right away.",
+      "Want your weather too? Turn on the Weather widget and set your city.",
     ],
   },
   {
