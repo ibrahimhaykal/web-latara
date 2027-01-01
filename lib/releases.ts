@@ -31,12 +31,36 @@ export const mainFeatures = [
 
 export const releases: [Release, ...Release[]] = [
   {
+    version: "0.8.2",
+    isBeta: true,
+    date: "2027-01-01",
+    installerUrl:
+      "https://github.com/ibrahimhaykal/web-latara/releases/download/v0.8.2/Latara-0.8.2.msi",
+    installerSize: "5.84 MB",
+    sha256: "7199912b60fff6c2524416b09458b821076cf061e45734394d58184231f66e61",
+    changes: {
+      New: [
+        "Add an Apply now button in the 3D brush screen so your photo applies right away",
+        "Add Check for updates in Settings, with the result shown right next to the button",
+        "Add a Desktop tab for the notch, top bar, Dock, and taskbar, leaving Settings focused on app settings",
+      ],
+      Improved: [
+        "3D photos now animate on their own without needing your mouse, with stronger foreground shift and subtler background depth; mouse-follow is now a separate option",
+        "Brush as little or as much of a photo as you want for 3D, with the effect turning on as soon as you brush",
+      ],
+      Notes: [
+        "Already on an older version? Open Latara and click Update now",
+        "Can't be installed yet while Smart App Control is on",
+      ],
+    },
+  },
+  {
     version: "0.8.1",
     isBeta: true,
     date: "2027-01-01",
     installerUrl:
       "https://github.com/ibrahimhaykal/web-latara/releases/download/v0.8.1/Latara-0.8.1.msi",
-    installerSize: "6 MB",
+    installerSize: "5.84 MB",
     sha256: "3be3e3b9b32b187811569d353a784b775bf630d27eee307786e1acd4bb01552c",
     changes: {
       New: [
