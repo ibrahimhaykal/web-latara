@@ -2,16 +2,33 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { compileDemo } from "@/lib/wallpaper-shader";
+import { compileOcean } from "@/lib/ocean-shader";
+import { compileEffects } from "@/lib/wallpaper-shader";
 
 const PICTURE_URL = "/img/senja-danau.jpg";
 
+const OCEAN = 0;
+const PULSE = 6;
+const SPECTRUM = 7;
+const SUNSET_HOUR = 17.75;
+// Sama dengan aplikasinya; lautnya jauh lebih berat daripada efek di atas foto.
+const OCEAN_FRAME_MS = 1000 / 30;
+
 const modes = [
+  { id: OCEAN, label: "Ocean" },
   { id: 1, label: "Rain" },
   { id: 2, label: "Snow" },
-  { id: 3, label: "Pulse" },
-  { id: 4, label: "Spectrum" },
+  { id: 3, label: "Fog" },
+  { id: 4, label: "Leaves" },
+  { id: 5, label: "Fireflies" },
+  { id: PULSE, label: "Pulse" },
+  { id: SPECTRUM, label: "Spectrum" },
 ];
+
+function formatHour(hour: number) {
+  const minutes = String(Math.round((hour % 1) * 60)).padStart(2, "0");
+  return `${Math.floor(hour) % 12 || 12}:${minutes} ${hour < 12 ? "AM" : "PM"}`;
+}
 
 /** Musik tiruan 110 BPM: bas di awal tiap ketukan, nada tinggi di antaranya. */
 function simulateMusicBands(seconds: number) {
@@ -28,15 +45,16 @@ function simulateMusicBands(seconds: number) {
 
 export function WallpaperDemo() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [mode, setMode] = useState(4);
+  const [mode, setMode] = useState(OCEAN);
+  const [hour, setHour] = useState(SUNSET_HOUR);
   const [isPaused, setIsPaused] = useState(false);
   const [isReady, setIsReady] = useState(false);
   // Dibaca tiap frame tanpa memulai ulang animasinya.
-  const controls = useRef({ mode, isPaused });
+  const controls = useRef({ mode, hour, isPaused });
 
   useEffect(() => {
-    controls.current = { mode, isPaused };
-  }, [mode, isPaused]);
+    controls.current = { mode, hour, isPaused };
+  }, [mode, hour, isPaused]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -59,40 +77,50 @@ export function WallpaperDemo() {
     });
     visibility.observe(canvas);
 
+    const gl = canvas.getContext("webgl2", { alpha: false, antialias: false });
+    const drawOcean = gl && compileOcean(gl);
+    let drawEffects: ReturnType<typeof compileEffects> = null;
     const picture = new window.Image();
     picture.onload = () => {
-      const drawDemo = isDisposed ? null : compileDemo(canvas, picture);
-      if (!drawDemo) return;
-      setIsReady(true);
-      let seconds = 0;
-      let previousTime = performance.now();
-      let drawnMode = 0;
-      let drawnWidth = 0;
-      const drawFrame = (time: number) => {
-        animationFrame = requestAnimationFrame(drawFrame);
-        const elapsedSeconds = Math.min((time - previousTime) / 1000, 0.1);
-        previousTime = time;
-        const { mode, isPaused } = controls.current;
-        const pixelRatio = Math.min(devicePixelRatio, 1.5);
-        const width = Math.round(canvas.clientWidth * pixelRatio);
-        const height = Math.round(canvas.clientHeight * pixelRatio);
-        const isUnchanged = isPaused && drawnMode === mode && drawnWidth === width;
-        if (!isVisible || isUnchanged) return;
-        if (!isPaused) seconds += elapsedSeconds;
-        mouse.x += (mouse.targetX - mouse.x) * 0.06;
-        mouse.y += (mouse.targetY - mouse.y) * 0.06;
-        if (canvas.width !== width || canvas.height !== height) {
-          canvas.width = width;
-          canvas.height = height;
-        }
-        const bands = simulateMusicBands(seconds);
-        drawDemo({ seconds, mode, mouse: [mouse.x, mouse.y], bands });
-        drawnMode = mode;
-        drawnWidth = width;
-      };
-      animationFrame = requestAnimationFrame(drawFrame);
+      if (gl && !isDisposed) drawEffects = compileEffects(gl, picture);
     };
     picture.src = PICTURE_URL;
+
+    let seconds = 0;
+    let previousTime = performance.now();
+    let drawnState = "";
+    const drawFrame = (time: number) => {
+      animationFrame = requestAnimationFrame(drawFrame);
+      const { mode, hour, isPaused } = controls.current;
+      const isOcean = mode === OCEAN;
+      // Kelonggaran 4 ms, supaya layar 60 Hz tidak turun menjadi 20 fps.
+      if (isOcean && time - previousTime < OCEAN_FRAME_MS - 4) return;
+      const elapsedSeconds = Math.min((time - previousTime) / 1000, 0.1);
+      previousTime = time;
+      const sharpest = isOcean ? (canvas.clientWidth < 640 ? 2 : 1) : 1.5;
+      const pixelRatio = Math.min(devicePixelRatio, sharpest);
+      const width = Math.round(canvas.clientWidth * pixelRatio);
+      const height = Math.round(canvas.clientHeight * pixelRatio);
+      const state = `${mode} ${hour} ${width}`;
+      const canDraw = isOcean ? drawOcean : drawEffects;
+      if (!canDraw || !isVisible || (isPaused && drawnState === state)) return;
+      if (!isPaused) seconds += elapsedSeconds;
+      mouse.x += (mouse.targetX - mouse.x) * 0.06;
+      mouse.y += (mouse.targetY - mouse.y) * 0.06;
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+      }
+      if (isOcean) {
+        drawOcean?.(seconds, hour);
+      } else {
+        const bands = simulateMusicBands(seconds);
+        drawEffects?.({ seconds, mode, mouse: [mouse.x, mouse.y], bands });
+      }
+      if (!drawnState) setIsReady(true);
+      drawnState = state;
+    };
+    animationFrame = requestAnimationFrame(drawFrame);
 
     return () => {
       isDisposed = true;
@@ -106,8 +134,8 @@ export function WallpaperDemo() {
     <figure>
       <div className="grow-on-scroll relative aspect-[4/3] overflow-hidden rounded-xl border border-line bg-panel sm:aspect-video">
         <Image
-          src={PICTURE_URL}
-          alt="Wallpaper of a lake at dusk with mountains and pine trees"
+          src="/img/ocean-sunset.jpg"
+          alt="Live wallpaper of the ocean at sunset"
           fill
           priority
           sizes="(min-width: 1152px) 1112px, 100vw"
@@ -138,9 +166,26 @@ export function WallpaperDemo() {
         >
           {isPaused ? "Play" : "Pause"}
         </button>
-        <span className="text-sm text-muted sm:ml-auto">
-          Try it right here. The music is simulated.
-        </span>
+        {mode === OCEAN ? (
+          <label className="flex min-h-11 items-center gap-3 text-sm text-muted sm:ml-auto">
+            Time of day
+            <input
+              type="range"
+              min={0}
+              max={23.75}
+              step={0.25}
+              value={hour}
+              aria-valuetext={formatHour(hour)}
+              onChange={(event) => setHour(Number(event.target.value))}
+              className="w-36 cursor-pointer accent-gold"
+            />
+            <span className="w-[4.5rem] tabular-nums text-ink">{formatHour(hour)}</span>
+          </label>
+        ) : (
+          <span className="text-sm text-muted sm:ml-auto">
+            {mode === PULSE || mode === SPECTRUM ? "The music is simulated." : "Try it right here."}
+          </span>
+        )}
       </figcaption>
     </figure>
   );
