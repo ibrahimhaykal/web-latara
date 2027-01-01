@@ -45,6 +45,7 @@ const guides = [
     steps: [
       "Click Ocean in your collection, then click Apply. It follows your PC's clock right away.",
       "Want your weather too? Turn on the Weather widget and set your city.",
+      "Want calmer waves or slower rain? Click Adjust, then move the speed and height sliders.",
     ],
   },
   {

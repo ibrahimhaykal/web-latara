@@ -21,7 +21,7 @@ float rainAmount(vec2 position) {
     float layer = float(i);
     float x = (position.x + position.y * 0.06) * (55.0 + layer * 45.0);
     float seed = random(vec2(floor(x), layer * 17.0 + 3.0));
-    float speed = 1.0 + 0.6 * seed - layer * 0.16;
+    float speed = 0.5 + 0.3 * seed - layer * 0.08;
     float headDistance = fract(seed * 13.7 + time * speed - position.y * 0.8);
     float streak = max(1.0 - headDistance / (0.10 - layer * 0.02), 0.0);
     float thickness = 1.0 - smoothstep(0.02, 0.10, abs(fract(x) - 0.5));

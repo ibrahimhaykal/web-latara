@@ -31,6 +31,33 @@ export const mainFeatures = [
 
 export const releases: [Release, ...Release[]] = [
   {
+    version: "0.8.1",
+    isBeta: true,
+    date: "2027-01-01",
+    installerUrl:
+      "https://github.com/ibrahimhaykal/web-latara/releases/download/v0.8.1/Latara-0.8.1.msi",
+    installerSize: "6 MB",
+    sha256: "3be3e3b9b32b187811569d353a784b775bf630d27eee307786e1acd4bb01552c",
+    changes: {
+      New: [
+        "Make the ocean yours: set how fast the waves and clouds move, how high the waves get, and how fast rain and snow fall",
+        "Choose how fast effects move on your photos, GIFs, and videos",
+        "Choose how fast the water and clouds you brushed on a photo move",
+        "Find Ocean faster: pick Live scene in the type filter",
+      ],
+      Improved: [
+        "Ocean looks the same and uses less of your graphics card",
+        "Rain falls more calmly, at half its old speed",
+        "Wallpaper settings now explain what Make it 3D and Water & clouds do",
+        "When the type filter hides what you're looking for, you can show all types in one click",
+      ],
+      Notes: [
+        "Already on an older version? Open Latara and click Update now",
+        "Can't be installed yet while Smart App Control is on",
+      ],
+    },
+  },
+  {
     version: "0.8.0",
     isBeta: true,
     date: "2027-01-01",
